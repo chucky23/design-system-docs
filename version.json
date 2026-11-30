@@ -4,7 +4,7 @@
     "version": "12.2.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "db8c22f5e46e7b8e20da725688b7c37a6f543947",
+  "sourceSha": "482daebda10cae4c276c73bbb2b20387f57d3f2e",
   "archiveSha256": "499b758eb60728a8d8ada63400a08845ee7f87e0b05b8228736760898862060a",
   "routes": [
     "/installation",
@@ -171,7 +171,6 @@
     "/components/native-menu",
     "/components/workspace-layout",
     "/components/window-controls",
-    "/ely-components",
     "/components/absolute",
     "/components/box",
     "/components/canvas",
@@ -271,6 +270,7 @@
     "/surfaces/canvas-scene",
     "/patterns/sprint-operations-target",
     "/getting-started",
+    "/ely-components",
     "/recipes",
     "/patterns",
     "/surfaces",

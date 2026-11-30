@@ -1,0 +1,25 @@
+import{a as e,n as t,t as n}from"./jsx-runtime-dBoqvwbd.js";import{fi as r,za as i}from"./chunk-TOQQD6WL-Dgp9weOj.js";import{D as a,nt as o}from"./chunk-AB677L3A-hpTVJeKv.js";import{Z as s}from"./chunk-3H2H6XYV-DaQAOnDK.js";import{Ct as c,Gt as l,Ht as u,N as d,Pn as f,Pt as p,Vn as m,gn as h,lt as g,tr as _}from"./index-I_N8lsUq.js";var v=e(t(),1);async function y(){let e=navigator.clipboard;if(!e?.readText)return`Чтение буфера обмена недоступно.`;try{return await e.readText()||`В буфере обмена нет текста.`}catch(e){return e instanceof DOMException&&e.name===`NotAllowedError`?`Нет доступа к буферу обмена.`:`Не удалось прочитать буфер обмена.`}}var b=`export async function readClipboard() {
+  const clipboard = navigator.clipboard
+  if (!clipboard?.readText) return "Чтение буфера обмена недоступно."
+
+  try {
+    const text = await clipboard.readText()
+    return text || "В буфере обмена нет текста."
+  } catch (error) {
+    return error instanceof DOMException && error.name === "NotAllowedError"
+      ? "Нет доступа к буферу обмена."
+      : "Не удалось прочитать буфер обмена."
+  }
+}
+`,x=n(),S=`ely_live_4f9a2c81d7`;function C(){let e=(0,v.useId)(),[t,n]=(0,v.useState)(`Тест 🙂`),[C,w]=(0,v.useState)(``),[T,E]=(0,v.useState)(!1);async function D(){E(!0);try{w(await y())}finally{E(!1)}}return(0,x.jsxs)(p,{kind:`component`,route:`/components/copy-button`,description:`Копирует текст в буфер обмена и на две секунды показывает значок успеха.`,usage:(0,x.jsx)(_,{use:[`Команда, ключ доступа или ID, который переносят в другое место.`,`Значение в строке свойства рядом с его текстом.`],avoid:[{text:`Код в листинге: копирование уже есть в блоке.`,instead:{href:`/components/code-block`,label:`CodeBlock`}},{text:`Действие, которое меняет данные.`,instead:{href:`/components/button`,label:`Button`}}]}),example:(0,x.jsx)(g,{fragment:!0,code:`const id = "ely_live_4f9a2c81d7"
+
+<InlineCode>{id}</InlineCode>
+<CopyButton text={id} copyLabel="Скопировать идентификатор" />`,children:(0,x.jsxs)(l,{align:`center`,gap:`xs`,children:[(0,x.jsx)(o,{children:S}),(0,x.jsx)(a,{text:S,copyLabel:`Скопировать идентификатор`})]})}),imports:(0,x.jsx)(c,{from:`@chucky23/design-system/react`,names:[`CopyButton`,`InlineCode`]}),api:(0,x.jsx)(d,{items:[{name:`CopyButton`,props:[{name:`text`,type:`string`,required:!0,description:`Текст для буфера обмена.`},{name:`copyLabel`,type:`string`,defaultValue:`"Скопировать код"`,description:`Доступное имя до копирования.`},{name:`copiedLabel`,type:`string`,defaultValue:`"Скопировано"`,description:`Доступное имя после копирования.`},{name:`resetDelay`,type:`number`,defaultValue:`2000`,description:`Сколько миллисекунд виден значок успеха.`},{name:`size`,type:`"xs" | "sm" | "md"`,defaultValue:`"sm"`,description:`Квадрат 20, 24 или 28 px.`},{name:`variant`,type:`"solid" | "outline" | "soft" | "ghost" | "link" | "bare"`,defaultValue:`"ghost"`,description:`Вес кнопки.`}]}]}),related:(0,x.jsx)(u,{links:[{href:`/components/code-block`,label:`CodeBlock`,description:`Блок кода с копированием.`},{href:`/components/button`,label:`Button`,description:`Остальные действия.`}]}),children:[(0,x.jsx)(h,{id:`clipboard`,label:`Копирование и вставка`,children:(0,x.jsx)(g,{layout:`stack`,fragment:!0,code:`import { Button, CopyButton } from "@chucky23/design-system/react"
+
+${b}
+// source и setResult — значение исходного поля и обновление результата в React.
+<CopyButton text={source} copyLabel="Скопировать исходный текст" />
+<Button onClick={async () => setResult(await readClipboard())}>Вставить</Button>`,children:(0,x.jsxs)(f,{gap:`sm`,className:`w-80 max-w-full items-start`,children:[(0,x.jsx)(s,{htmlFor:e,children:`Исходный текст`}),(0,x.jsxs)(l,{align:`center`,wrap:!1,className:`w-full`,children:[(0,x.jsx)(r,{id:e,className:`flex-1`,value:t,onChange:e=>n(e.target.value)}),(0,x.jsx)(a,{text:t,copyLabel:`Скопировать исходный текст`}),(0,x.jsx)(i,{type:`button`,variant:`ghost`,className:`shrink-0`,loading:T,onClick:D,children:`Вставить`})]}),(0,x.jsx)(m,{role:`status`,className:`max-w-full whitespace-pre-wrap break-words`,children:C})]})})}),(0,x.jsx)(h,{id:`sizes`,label:`Размеры`,description:`Размер берут по соседнему контролу: 20 px в строке таблицы, 24 px по умолчанию, 28 px рядом с крупным полем.`,children:(0,x.jsxs)(g,{code:`<CopyButton text="TASK-4211" size="xs" />
+<CopyButton text="TASK-4211" size="sm" />
+<CopyButton text="TASK-4211" size="md" />`,children:[(0,x.jsx)(a,{text:`TASK-4211`,size:`xs`,copyLabel:`Скопировать ключ, 20 px`}),(0,x.jsx)(a,{text:`TASK-4211`,size:`sm`,copyLabel:`Скопировать ключ, 24 px`}),(0,x.jsx)(a,{text:`TASK-4211`,size:`md`,copyLabel:`Скопировать ключ, 28 px`})]})}),(0,x.jsx)(h,{id:`variants`,label:`Вес`,description:`Рамка нужна, когда кнопка стоит отдельно от текста.`,children:(0,x.jsxs)(g,{code:`<CopyButton text="TASK-4211" variant="ghost" />
+<CopyButton text="TASK-4211" variant="outline" />`,children:[(0,x.jsx)(a,{text:`TASK-4211`,variant:`ghost`,copyLabel:`Скопировать ключ без рамки`}),(0,x.jsx)(a,{text:`TASK-4211`,variant:`outline`,copyLabel:`Скопировать ключ с рамкой`})]})})]})}export{C as default};
