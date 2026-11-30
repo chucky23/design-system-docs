@@ -4,7 +4,7 @@
     "version": "12.2.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "be223aa81231428d19e87433447d9f33b388a0a9",
+  "sourceSha": "db8c22f5e46e7b8e20da725688b7c37a6f543947",
   "archiveSha256": "499b758eb60728a8d8ada63400a08845ee7f87e0b05b8228736760898862060a",
   "routes": [
     "/installation",
