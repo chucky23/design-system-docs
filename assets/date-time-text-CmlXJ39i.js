@@ -1,0 +1,9 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{A as t}from"./chunk-AB677L3A-hpTVJeKv.js";import{Ct as n,Gt as r,Ht as i,N as a,Pt as o,lt as s,tr as c}from"./index-BnIMcdRg.js";var l=e(),u=179024286e4,d=`Asia/Yekaterinburg`;function f(){return(0,l.jsx)(o,{kind:`component`,route:`/components/date-time-text`,description:`Показывает дату и время по шаблону strftime в системном или заданном часовом поясе.`,usage:(0,l.jsx)(c,{use:[`Для расписаний, журналов событий и даты отправки.`],avoid:[]}),example:(0,l.jsx)(s,{code:`<DateTimeText timestamp={1_790_242_860_000} />
+<DateTimeText timestamp={1_790_242_860_000} pattern="%Y-%m-%d" />
+<DateTimeText timestamp={1_790_242_860_000} pattern="%A %H:%M" timeZone="Asia/Yekaterinburg" />`,gpuiCode:`use anikin_lab_gpui::prelude::DsDateTimeText;
+use jiff::{Timestamp, tz::TimeZone};
+
+let at = Timestamp::from_second(1_790_242_860)?;
+let when = DsDateTimeText::new(at)
+    .pattern("%A %H:%M")
+    .zone(TimeZone::get("Asia/Yekaterinburg")?);`,children:(0,l.jsxs)(r,{gap:`md`,children:[(0,l.jsx)(t,{timestamp:u,timeZone:d}),(0,l.jsx)(t,{timestamp:u,pattern:`%Y-%m-%d`,timeZone:d}),(0,l.jsx)(t,{timestamp:u,pattern:`%A %H:%M`,timeZone:d})]})}),imports:(0,l.jsx)(n,{from:`@chucky23/design-system/react`,names:[`DateTimeText`]}),api:(0,l.jsx)(a,{items:[{name:`DateTimeText`,props:[{name:`timestamp`,type:`Date | number`,required:!0,description:`Момент времени в миллисекундах от эпохи Unix или Date.`},{name:`pattern`,type:`string`,description:`Шаблон strftime. По умолчанию %b %-d, %Y · %H:%M. Неподдерживаемая директива отображается как тире.`},{name:`timeZone`,type:`string`,description:`Часовой пояс IANA. По умолчанию используется часовой пояс системы. Неизвестное имя отображается как тире.`}]}]}),related:(0,l.jsx)(i,{links:[{href:`/components/relative-time`,label:`RelativeTime`,description:`Показывает расстояние до события.`}]})})}export{f as default};
