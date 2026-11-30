@@ -1,9 +1,9 @@
-# Anikin Lab (@chucky23/design-system v12.0.0)
+# Anikin Lab (@chucky23/design-system v12.2.0)
 
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
 - **Композиция экрана (ADR 0001):** каждый экран собирается из `WorkspaceShell` + `WorkspacePage` и одного из пяти типов экрана (`RegistryWorkspace`, `DocumentWorkspace`, `SettingsWorkspace`, `BoardWorkspace`, `OverviewWorkspace`). Ручная вёрстка каркаса запрещена.
-- **Покрытие платформ:** 384 публичных элементов — React full: 384, GPUI (`anikin-lab-gpui`) full: 241, partial: 30.
+- **Покрытие платформ:** 435 публичных элементов — React full: 435, GPUI (`anikin-lab-gpui`) full: 287, partial: 35.
 - **Подключение CSS:** `@import "@chucky23/design-system/preset.css";` и корневой `<AnikinLabProvider>`. Без хардкода цветов и inline-стилей.
 
 ## Канонические точки входа
@@ -38,6 +38,7 @@
 
 - [Введение](/)
 - [Установка](/installation): Установи пакет из GitHub Packages, запусти начальную настройку и собери первую страницу. — React: `AnikinLabProvider`, `ThemeProvider`; GPUI (partial): `init`, `ThemeSources`, `Theme::change`, `Theme::sync_system_appearance`
+- [Компоненты Ely](/ely-components): Найдите реализацию Anikin Lab по имени компонента Ely.
 - [Первый экран](/first-screen): Собери реестр задач на RegistryWorkspace: оболочка, строки, поиск, фильтр, состояния и создание.
 - [Как устроена система](/how-it-works): Композицией экрана владеет пакет: проект выбирает тип экрана и заполняет его слоты доменным содержимым.
 
@@ -73,8 +74,8 @@
 
 ### Страничная оболочка
 
-- [WorkspaceShell и WorkspacePage](/screens/shell): Страничная оболочка: WorkspaceShell держит навигацию и панели окна, WorkspacePage задаёт крошки, заголовок и действия страницы. — React: `WorkspaceShell`, `WorkspaceActions`, `WorkspacePage`; GPUI (partial): `shell_root`
-- [Панели оболочки](/screens/shell-bars): Оболочка окна: вкладки документов, строка состояния, нижний док и быстрое создание. — React: `WorkspaceTabs`, `WorkspaceStatusBar`, `WorkspaceStatusBarSeparator`, `WorkspaceStatusPopover`, `WorkspaceDockToggle`, `WorkspaceBottomDock` (+3); GPUI (partial): `DsStatusBar`, `DsStatusBarItem`, `DsStatusBarSlot`
+- [WorkspaceShell и WorkspacePage](/screens/shell): Страничная оболочка: WorkspaceShell держит навигацию и панели окна, WorkspacePage задаёт крошки, заголовок и действия страницы. — React: `WorkspaceShell`, `WorkspaceActions`, `WorkspacePage`; GPUI (partial): `DsWorkspaceShell`, `DsPage`
+- [Панели оболочки](/screens/shell-bars): Оболочка окна: вкладки документов, строка состояния, нижний док и быстрое создание. — React: `WorkspaceTabs`, `WorkspaceStatusBar`, `WorkspaceStatusBarSeparator`, `WorkspaceStatusPopover`, `WorkspaceDockToggle`, `WorkspaceBottomDock` (+4); GPUI (full): `DsStatusBar`, `DsStatusBarItem`, `DsStatusBarSlot`
 
 ### Типы экрана
 
@@ -164,8 +165,11 @@
 - [CopyButton](/components/copy-button): Копирует текст в буфер обмена и на две секунды показывает значок успеха. — React: `CopyButton`; GPUI (full): `DsCopyButton`
 - [DisclosureButtonGroup](/components/disclosure-button-group): Ряд тихих кнопок с одной открытой панелью под ним. — React: `DisclosureButtonGroup`
 - [DropdownMenu](/components/dropdown-menu): Короткий список действий у кнопки. — React: `DropdownMenu`, `DropdownMenuPortal`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuLabel` (+9); GPUI (full): `DsMenu`, `DsMenuEntry`, `DsMenuTrigger`, `DsMenu::label`, `DsMenuItem`
+- [HoverArea](/components/hover-area): Область реагирует на вход и выход указателя. Наведите его на рамку и затем отведите в сторону.
 - [KeyHint](/components/key-hint): Подсказка клавиатурного сочетания рядом с действием: значки модификаторов macOS, буквы моноширинным шрифтом. — React: `KeyHint`, `KeyHintMessagesProvider`, `formatKeyShortcut`, `ShortcutScope`, `useShortcut`, `useShortcuts` (+1); GPUI (full): `DsKbd`, `DsKbdVariant`, `format_key_shortcut_localized`
+- [LongPress](/components/long-press): Удержание запускает отдельное действие по истечении порога. Отпускание после срабатывания удержания пропускает обычный щелчок.
 - [MoveToDialog](/components/move-to-dialog): «Переместить в…»: место назначения поиском вместо перетаскивания. — React: `MoveToDialog`
+- [Pressable](/components/pressable): Кнопка показывает состояние нажатия и запускает основное действие при щелчке или активации с клавиатуры.
 - [Toggle](/components/toggle): Кнопка с нажатым состоянием: включает режим и остаётся нажатой, пока режим работает. — React: `Toggle`; GPUI (full): `DsToggle`
 - [ToggleGroup](/components/toggle-group): Сегментированный выбор: один режим из двух–пяти или несколько независимых. — React: `ToggleGroup`, `ToggleGroupItem`; GPUI (full): `DsToggleGroup`, `DsToggleGroupMode`, `DsToggleSpec`
 
@@ -190,20 +194,41 @@
 
 ### Данные
 
+- [AnimatedNumber](/components/animated-number): Анимирует изменение счётчика прокруткой разрядов или перебором значений. — React: `AnimatedNumber`; GPUI (full): `DsAnimatedNumber`
 - [Avatar](/components/avatar): Круглый знак человека или агента: фото, а без него инициалы. — React: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount`, `AvatarBadge`; GPUI (full): `DsAvatar`, `DsAvatarSize`, `DsAvatar::from_name`, `DsAvatarGroup`, `DsAvatarGroup::overflow_count`
+- [Blockquote](/components/blockquote): Выделяет цитату в документе боковой линией. — React: `Blockquote`; GPUI (full): `DsBlockquote`
+- [Canvas](/components/canvas): Холст рисует по текущим границам. Измените размер, чтобы увидеть, как диагональ снова соединит углы.
 - [Chart](/components/chart): График по данным: серии, подсказка и легенда в оформлении системы. — React: `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartLegendInline` (+1)
 - [CodeBlock](/components/code-block): Блок кода с подсветкой и копированием. — React: `CodeBlock`; GPUI (full): `DsCodeBlock`
 - [Comment](/components/comment): Реплика в обсуждении: аватар, автор, время и текст. — React: `Comment`, `CommentAvatar`, `CommentContent`, `CommentHeader`, `CommentAuthor`, `CommentTimestamp` (+2); GPUI (full): `DsMessage`, `DsMessageRole`, `DsAvatar`, `DsMessageBubble`, `DsMessage::author`
+- [CurrencyText](/components/currency-text): Показывает сумму со знаком или кодом валюты. — React: `CurrencyText`; GPUI (full): `DsCurrencyText`
+- [DateTimeText](/components/date-time-text): Форматирует дату и время по шаблону strftime в системном или заданном часовом поясе. — React: `DateTimeText`; GPUI (full): `DsDateTimeText`
 - [DetailPanel](/components/detail-panel): Панель справа со свойствами сущности: заголовок, кнопка удаления и секции. — React: `PropertyField`, `DetailPanel`, `DetailPanelProperties`, `DetailPanelSection`; GPUI (full): `property_row`, `DsInspector`, `property_list`, `DsInspectorSection`
+- [DurationText](/components/duration-text): Показывает прошедшее время в формате счётчика или короткой подписи. — React: `DurationText`; GPUI (full): `DsDurationText`
+- [EllipsisTooltip](/components/ellipsis-tooltip): Показывает полный текст в подсказке, когда подпись усечена. — React: `EllipsisTooltip`; GPUI (full): `DsEllipsisTooltip`
+- [Emoji](/components/emoji): Показывает эмодзи по символу или короткому имени GitHub. — React: `Emoji`; GPUI (full): `DsEmoji`
+- [FileSizeText](/components/file-size-text): Показывает размер файла в десятичных или двоичных единицах. — React: `FileSizeText`; GPUI (full): `DsFileSizeText`
+- [GradientText](/components/gradient-text): Окрашивает текст плавным переходом между двумя цветами темы. — React: `GradientText`; GPUI (full): `DsGradientText`
+- [Highlight](/components/highlight): Выделяет совпадения запроса в тексте. — React: `Highlight`; GPUI (full): `DsHighlight`
+- [Image](/components/image): Изображение с загрузкой и заменой при ошибке. — React: `Image`; GPUI (partial): `DsImage`
 - [KanbanBoard](/components/kanban): Колонки по статусам и карточки задач. — React: `KanbanBoard`, `KanbanColumn`, `KanbanCard`, `KanbanCardContent`
+- [LineClamp](/components/line-clamp): Ограничивает высоту абзаца заданным числом строк. Текст переносится по ширине области.
 - [Markdown](/components/markdown): Показывает текст документа из Markdown: абзацы, списки, цитаты, код и таблицы. — React: `Markdown`
+- [MiddleEllipsis](/components/middle-ellipsis): Сохраняет начало и конец пути в узкой строке. — React: `MiddleEllipsis`; GPUI (full): `DsMiddleEllipsis`
+- [NumberText](/components/number-text): Показывает число с разделителями разрядов и табличными цифрами. — React: `NumberText`; GPUI (full): `DsNumberText`
 - [Pagination](/components/pagination): Подвал таблицы или списка: диапазон записей слева, кнопки предыдущей и следующей страницы справа. — React: `Pagination`, `PaginationStatus`, `PaginationSummary`, `PaginationControls`, `PaginationPrev`, `PaginationNext` (+1); GPUI (full): `DsPagination`, `DsPaginationSummary`, `DsPagination::with_items_summary`, `DsPaginationSpec::can_prev`, `DsPaginationSpec::can_next`
 - [ParticipantAvatar](/components/participant-avatar): Аватар без фото «Фигурка»: человек — голова цвета с лицом, агент — робот с антеннами, всё из имени. — React: `ParticipantAvatar`, `ParticipantAvatarStack`
+- [PercentText](/components/percent-text): Показывает долю в процентах и может выделять направление изменения. — React: `PercentText`; GPUI (full): `DsPercentText`
+- [PluralText](/components/plural-text): Показывает количество и одну из двух форм существительного. — React: `PluralText`; GPUI (full): `DsPluralText`
 - [ProcessSign](/components/process-sign): Знак процесса «Орбита»: плитка и кольцо из шести мест, зажжённых по имени. — React: `ProcessSign`
 - [ProjectSign](/components/project-sign): Знак проекта: плитка цвета проекта и матрица точек из имени. — React: `ProjectSign`
+- [RelativeTime](/components/relative-time): Показывает расстояние до события и обновляет видимую подпись каждые 30 секунд. — React: `RelativeTime`; GPUI (full): `DsRelativeTime`
+- [ShimmerText](/components/shimmer-text): Показывает медленный блик внутри букв, пока идёт операция. — React: `ShimmerText`; GPUI (full): `DsShimmerText`
+- [Svg](/components/svg): Внешний SVG сохраняет пропорции в разных размерах и наследует цвет текста темы через currentColor.
 - [Table](/components/table): Плотная таблица для реестров и мониторинга: записи сравниваются по колонкам. — React: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow` (+4); GPUI (full): `DsTable`, `DsTableColumn`, `DsTable::rows`, `DsTableSort`, `DsTableRow`
 - [TreeView](/components/tree-view): Иерархический список с раскрытием узлов, клавиатурной навигацией и перестановкой соседей. — React: `TreeView`, `TreeItem`, `TreeRowContent`; GPUI (full): `DsTreeView`, `DsTreeState`, `DsTreeItem`
-- [Typography](/components/typography): Текстовые компоненты: заголовки, абзацы, списки и подписи. — React: `SectionBlock`, `SubsectionHeader`, `EyebrowLabel`, `H1`, `H2`, `H3` (+10); GPUI (full): `section_label`, `DsSectionHeader`, `DsText::meta`, `DsHeading::h1`, `DsHeading::h2`
+- [Typewriter](/components/typewriter): Раскрывает фразу по графемам, сохраняя составные эмодзи и иероглифы целиком. — React: `Typewriter`; GPUI (full): `DsTypewriter`
+- [Typography](/components/typography): Текстовые компоненты: заголовки, абзацы, списки и подписи. — React: `SubsectionHeader`, `EyebrowLabel`, `H1`, `H2`, `H3`, `H4` (+9); GPUI (full): `DsSectionHeader`, `DsOverline`, `DsHeading::h1`, `DsHeading::h2`, `DsHeading::h3`
 
 ### Статус и обратная связь
 
@@ -225,24 +250,68 @@
 
 - [AlertDialog](/components/alert-dialog): Подтверждение опасного действия: удаления или другого необратимого шага. — React: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle` (+3); GPUI (full): `DsAlertDialog`, `DsAlertDialog::mount`, `DsAlertDialog::body`, `DsAlertDialog::new`, `DsAlertDialog::description`
 - [Dialog](/components/dialog): Модальное окно для формы или короткой задачи. — React: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogSubheader`, `DialogBody` (+5); GPUI (full): `DsDialog`, `DsDialogHost::mount`, `DsDialogHost`, `DsDialog::new`, `DsDialog::description`
-- [Drawer](/components/drawer): Выдвижная панель для временной формы или подтверждения: закрывается Escape или кнопкой. — React: `Drawer`, `DrawerPortal`, `DrawerOverlay`, `DrawerTrigger`, `DrawerClose`, `DrawerContent` (+4); GPUI (full): `DsSheet`, `DsSheetSide`, `DsSheetHost`, `DsSheet::overlay`, `DsSheetHost::mount`
+- [Drawer](/components/drawer): Выдвижная панель для временной формы или подтверждения: закрывается Escape или кнопкой. — React: `Drawer`, `DrawerPortal`, `DrawerOverlay`, `DrawerTrigger`, `DrawerClose`, `DrawerContent` (+4); GPUI (full): `DsSheet`, `DsSheetSide`, `DsSheet::drawer`, `DsSheetHost`, `DsSheet::overlay`
+- [FocusScope](/components/focus-scope): Циклический обход по Tab внутри немодальной панели с возвратом фокуса к кнопке открытия. — React: `FocusScope`; GPUI (partial): `DsFocusScope`
 - [Popover](/components/popover): Небольшое окно у элемента: поле, список или пояснение без перехода и без затемнения страницы. — React: `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverClose`; GPUI (full): `DsPopover`, `DsPopover::trigger`, `DsPopover::content`, `PopoverState::dismiss`
 - [Sheet](/components/sheet): Панель у края окна для формы или задачи вне коллекции. — React: `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent`, `SheetHeader`, `SheetFooter` (+2); GPUI (full): `DsSheet`, `DsSheetSide`, `DsSheetHost::mount`, `DsSheetHost::close`, `DsSheet::body`
 - [Tooltip](/components/tooltip): Короткая подсказка к кнопке-значку или сокращённой подписи. — React: `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider`; GPUI (full): `DsTooltip`, `DsTooltip::build`, `DsTooltip::new`, `DsTooltip::shortcut`
 
 ### Раскладка и навигация
 
+- [Absolute](/components/absolute): Размещает элемент с заданными отступами от границ позиционированного предка.
 - [Accordion](/components/accordion): Группа сворачиваемых секций со сводкой закрытого состояния и действиями в заголовке. — React: `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionTrigger`, `AccordionContent`; GPUI (full): `DsAccordion`, `DsAccordionMode`, `DsAccordionItem`, `DsAccordionItem::new`, `DsAccordionItem::summary`
+- [AspectRatio](/components/aspect-ratio): Сохраняет пропорции рамки при изменении доступной ширины. — React: `AspectRatio`; GPUI (full): `DsAspectRatio`
+- [Box](/components/box): Контейнер с рамкой отделяет небольшую группу содержимого. В React его собирают из обычного элемента и токенов темы.
 - [Breadcrumb](/components/breadcrumb): Показывает путь от корня до текущей страницы. — React: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator` (+1); GPUI (full): `DsBreadcrumb`, `DsBreadcrumbItem`, `DsBreadcrumbItem::new`, `DsBreadcrumb::on_select`, `DsBreadcrumbItem::current`
 - [Card](/components/card): Контейнер связанного содержимого: шапка, тело, подвал. — React: `Card`, `CardHeader`, `CardFooter`, `CardTitle`, `CardAction`, `CardDescription` (+1); GPUI (full): `DsCard`, `DsCardTone`, `DsCardDensity`
+- [Center](/components/center): Выравнивает содержимое по центру ограниченной области по двум осям.
 - [Collapsible](/components/collapsible): Скрывает детали до запроса: триггер раскрывает и сворачивает панель. — React: `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`; GPUI (full): `DsCollapsible`, `DsCollapsible::on_toggle`
+- [ColumnShell](/components/column-shell): Колонки с собственными полосами заголовков у верхнего края окна. — React: `ColumnShell`, `ShellColumn`, `ThreeColumnLayout`; GPUI (full): `DsColumnShell`, `DsShellColumn`, `DsThreeColumnLayout`
+- [CommandToolbar](/components/command-toolbar): Группирует команды и позволяет переходить между ними стрелками. — React: `CommandToolbar`, `ToolbarGroup`, `ToolbarSeparator`; GPUI (full): `DsToolbar`, `DsActionCluster`, `DsToolbarSeparator`
+- [ContentContainer](/components/content-container): Центрирует вложенную область с пределом ширины и боковыми полями. — React: `ContentContainer`; GPUI (full): `DsContentContainer`, `ContentContainerSize`
+- [Dock](/components/dock): Вкладки на четырёх краях и в плавающей группе. — React: `Dock`, `DockPanel`, `DockZone`, `DropIndicator`, `createDockLayout`, `activateDockPanel` (+2); GPUI (full): `DsDock`, `DsDockPanel`, `DsDockZone`, `DsDropIndicator`, `DsDockLayout::from_placements`
+- [Each](/components/each): Стабильный ключ связывает локальное состояние строки с записью. При перестановке черновик переезжает вместе со строкой.
+- [Flex](/components/flex): Распределяет свободное место между дочерними элементами по основной оси.
+- [FloatingPanel](/components/floating-panel): Плавающая панель поверх страницы с переносом за заголовок. — React: `FloatingPanel`; GPUI (full): `DsFloatingPanel`
+- [For](/components/for): Данные определяют состав и порядок дочерних элементов. В React список строят через map и назначают ключ по идентификатору записи.
+- [Fragment](/components/fragment): React.Fragment группирует соседние узлы в JSX. Все три кнопки остаются прямыми детьми одного ряда и имеют одинаковые интервалы.
+- [Frame](/components/frame): Обрамляет содержимое и сохраняет фон родителя. — React: `Frame`; GPUI (full): `DsFrame`
+- [Grid](/components/grid): Располагает содержимое по общим строкам и колонкам.
+- [GridItem](/components/grid-item): Задаёт положение и занимаемое место элемента внутри сетки.
+- [HStack](/components/hstack): Размещает элементы в одном ряду.
+- [Inset](/components/inset): Оставляет одинаковое свободное пространство между рамкой и содержимым по четырём сторонам.
+- [IntersectionObserver](/components/intersection-observer): Наблюдатель сообщает, когда метка появляется в области прокрутки и когда покидает её.
+- [Masonry](/components/masonry): Размещает карточку в самой короткой колонке коллекции. — React: `Masonry`; GPUI (full): `DsMasonry`
+- [Measure](/components/measure): Наблюдатель сообщает размеры элемента после раскладки и при их изменении. В браузере это работа ResizeObserver.
 - [MessageScroller](/components/message-scroller): Автопрокрутка ленты сообщений с паузой при чтении истории и кнопкой «К новым сообщениям». — React: `MessageScroller`; GPUI (full): `DsMessageScroller`, `DsMessageScrollerState`
+- [Padding](/components/padding): Управляет внутренними отступами по каждой стороне рамки.
+- [PaneGroup](/components/pane-group): Вложенные панели с делением, закрытием и восстановлением раскладки. — React: `PaneGroup`; GPUI (full): `DsPaneGroup`, `DsPaneLayout`, `DsPaneDirection`, `DsPaneSizeLimits`
+- [Positioned](/components/positioned): Задаёт собственную систему координат для дочерних элементов с абсолютным позиционированием.
 - [Resizable](/components/resizable): Панели с перетаскиваемым разделителем: пользователь сам решает, что важнее сейчас — список или деталь. — React: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`; GPUI (full): `DsResizableGroup`, `DsResizableAxis`, `DsResizableState`, `DsResizablePanel`, `DsResizableHandle`
 - [ScrollArea](/components/scroll-area): Контейнер с прокруткой по одной или двум осям. — React: `ScrollArea`; GPUI (full): `DsScrollArea`
-- [Separator](/components/separator): Тонкая линия цвета рамки между соседними блоками: горизонтальная в колонке, вертикальная в ряду. — React: `Separator`; GPUI (full): `DsSeparator`, `DsSeparatorOrientation`
+- [ScrollToTop](/components/scroll-to-top): Возвращает к началу длинного списка. — React: `ScrollToTop`; GPUI (full): `DsScrollToTop`
+- [Section](/components/section): Группирует содержимое раздела под одним заголовком. Пояснение или действия включают полную шапку. — React: `SectionBlock`; GPUI (partial): `DsSectionStack`
+- [Separator](/components/separator): Тонкая линия цвета рамки между соседними блоками: горизонтальная в колонке, вертикальная в ряду. — React: `Separator`; GPUI (full): `DsSeparator`, `DsSeparatorOrientation`, `DsSeparator::label`
+- [Show](/components/show): Условная ветвь появляется по логическому признаку. React добавляет её в дерево при true и удаляет при false.
 - [Sidebar](/components/sidebar): Боковая панель из семейства частей: провайдер хранит состояние, группы и меню собирают пункты. — React: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent` (+18); GPUI (full): `DsSidebar`, `DsSidebar::scrollable`, `DsSidebar::footer`, `DsSidebarGroup`, `DsSidebarGroup::items`
+- [SimpleGrid](/components/simple-grid): Подбирает число равных колонок по минимальной ширине карточки. — React: `SimpleGrid`; GPUI (full): `DsSimpleGrid`
+- [Spacer](/components/spacer): Гибкий промежуток занимает свободное место в ряду. В широком ряду он растёт, а ширина кнопок остаётся прежней.
+- [Stack](/components/stack): Меняет направление потока при изменении ширины области.
+- [StickyHeader](/components/sticky-header): Закрепляет заголовок группы до появления следующего. — React: `StickyHeader`; GPUI (full): `DsStickyHeader`
 - [Tabs](/components/tabs): Вкладки переключают панели внутри экрана. — React: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`; GPUI (full): `DsTabs`, `DsTabItem`, `DsTabsContent`, `DsTabs::with_content`, `DsTabsVariant`
 - [ThemeToggle](/components/theme-toggle): Переключает светлую и тёмную тему. — React: `ThemeToggle`; GPUI (full): `DsThemeToggle`
+- [View](/components/view): Приглушённая поверхность объединяет содержимое по фону. Для локального блока подходят элемент HTML и токены темы.
+- [Viewport](/components/viewport): Перемещает холст и меняет его масштаб вокруг указателя. — React: `Viewport`; GPUI (full): `DsViewport`
+- [VStack](/components/vstack): Размещает элементы друг под другом с одинаковыми промежутками.
+- [Well](/components/well): Помещает второстепенное содержимое на утопленную поверхность. — React: `Well`; GPUI (full): `DsWell`
+- [When](/components/when): Условная ветвь получает значение, если оно есть. Поле «Заметка» остаётся в дереве при появлении и удалении соседнего блока.
+- [WindowDragRegion](/components/window-drag-region): Выделяет свободное место для перетаскивания настольного окна. — React: `WindowDragRegion`; GPUI (full): `DsWindowChrome`
+- [WindowResizeBorder](/components/window-resize-border): В системно оформленном окне macOS край и угол принимают перетаскивание, если хост разрешил изменение размера.
+- [Wrap](/components/wrap): Переносит элементы на следующий ряд, когда доступная ширина заканчивается.
+- [ZStack](/components/z-stack): Накладывает элементы на основание, сохраняя его размер. — React: `ZStack`; GPUI (full): `DsZStack`
+- [Кнопки окна](/components/window-controls): Закрытие, сворачивание и изменение размера окна. — React: `WindowControls`; GPUI (full): `DsWindowControls`
+- [Раскладка рабочего пространства](/components/workspace-layout): Сохраняет и восстанавливает вкладки дока и дерево редакторов. — React: `saveWorkspaceLayout`, `restoreWorkspaceLayout`; GPUI (full): `DsWorkspaceLayout::capture`, `DsWorkspaceLayout::restore`
+- [Системное меню](/components/native-menu): Команды рабочего пространства в системном меню настольного приложения. — React: `workspaceMenuItems`
 
 ## Приложения
 
@@ -323,10 +392,37 @@
 
 ## Семантический контракт (ориентиры для агентов)
 
+- **dock** (`@chucky23/design-system/react`, closed/recommended): `Dock`, `DockPanel`, `DockZone`, `DropIndicator`, `activateDockPanel`, `createDockLayout`, `moveDockPanel`, `validDockLayout` — Используй Dock для вкладок, которые пользователь переносит на четыре края рабочей области или объединяет в плавающую группу. Храни раскладку целиком и обновляй её через onLayoutChange.
+- **columnShell** (`@chucky23/design-system/react`, closed/recommended): `ColumnShell`, `ShellColumn`, `ThreeColumnLayout` — Для окна с отдельными перетаскиваемыми полосами над колонками используй ColumnShell и ShellColumn. Передавай рисуемые кнопки со стороны хоста и выбирай край, где они появятся.
+- **paneGroup** (`@chucky23/design-system/extended/pane-group`, closed/recommended): `PaneGroup` — Используй PaneGroup для вложенных областей редактора или терминала с делением вправо и вниз, закрытием и восстановлением по устойчивым идентификаторам.
+- **scroll-to-top** (`@chucky23/design-system/react`, closed/recommended): `ScrollToTop` — Для возврата к началу списка передайте ScrollToTop прокручиваемый элемент.
+- **floatingPanel** (`@chucky23/design-system/react`, closed/recommended): `FloatingPanel` — Используй FloatingPanel для перемещаемого инспектора поверх страницы. Заголовок служит ручкой переноса и принимает клавиши со стрелками.
+- **stickyHeader** (`@chucky23/design-system/react`, closed/recommended): `StickyHeader` — В журнале или списке с группами используй StickyHeader. Соседние секции образуют непрерывную колонку внутри одной области прокрутки.
+- **commandToolbar** (`@chucky23/design-system/react`, closed/recommended): `CommandToolbar`, `ToolbarGroup`, `ToolbarSeparator` — Собирай горизонтальную панель команд через CommandToolbar. Связанные команды помещай в ToolbarGroup, отделяй группы ToolbarSeparator. Стрелки переводят фокус между доступными кнопками.
+- **zStack** (`@chucky23/design-system/react`, closed/recommended): `ZStack` — Для подписи или метки поверх содержимого используй ZStack. Основание задаёт размер области.
+- **masonry** (`@chucky23/design-system/react`, closed/recommended): `Masonry` — Для карточек разной высоты используй Masonry. Клавиатурный обход следует порядку данных.
+- **frame** (`@chucky23/design-system/react`, hybrid/recommended): `Frame` — Обрамляет вложенное содержимое, оставляя фон родителя видимым.
+- **well** (`@chucky23/design-system/react`, hybrid/recommended): `Well` — Выделяет второстепенное содержимое утопленным слоем.
+- **contentContainer** (`@chucky23/design-system/react`, closed/recommended): `ContentContainer` — Задай размер вложенной колонки. Предел 640, 960 или 1200 px включает поля по 24 px с каждой стороны.
+- **simpleGrid** (`@chucky23/design-system/react`, closed/recommended): `SimpleGrid` — Задай минимальную ширину карточки. Сетка подберёт число равных колонок по реальной ширине контейнера.
+- **viewport** (`@chucky23/design-system/react`, closed/recommended): `Viewport` — Дай холсту имя и высоту. Для сохранения камеры передавай transform и onTransformChange.
+- **windowDragRegion** (`@chucky23/design-system/react`, closed/recommended): `WindowDragRegion` — Размести пустые участки рядом с кнопками верхней полосы. Передай их геометрию адаптеру окна Tauri на macOS.
+- **aspectRatio** (`@chucky23/design-system/react`, closed/recommended): `AspectRatio` — Задай положительное отношение ширины к высоте для области предпросмотра. Изменение доступной ширины пересчитывает высоту.
+- **emoji** (`@chucky23/design-system/react`, closed/recommended): `Emoji` — Используй Emoji, чтобы показать символ Unicode или короткий код GitHub системным цветным шрифтом.
+- **typewriter** (`@chucky23/design-system/react`, closed/recommended): `Typewriter` — Используй Typewriter для короткой декоративной фразы. Дай пользователю возможность отключить постоянно мигающий курсор.
+- **animatedNumber** (`@chucky23/design-system/react`, closed/recommended): `AnimatedNumber` — Используй AnimatedNumber для обновляемого счётчика с прокруткой разрядов или перебором значений.
+- **gradientText** (`@chucky23/design-system/react`, closed/recommended): `GradientText` — Для короткого заголовка, в котором цвет меняется от первой графемы до последней.
+- **shimmerText** (`@chucky23/design-system/react`, closed/recommended): `ShimmerText` — Для короткой подписи ожидающей операции без известного процента выполнения.
+- **numericText** (`@chucky23/design-system/react`, closed/recommended): `NumberText`, `CurrencyText`, `PercentText` — Используй NumberText для числа с фиксированной точностью, CurrencyText для суммы по ISO 4217, PercentText для доли в процентах.
+- **relativeTime** (`@chucky23/design-system/react`, closed/recommended): `RelativeTime` — Используй RelativeTime для живой отметки времени относительно текущего момента.
+- **dateTimeText** (`@chucky23/design-system/react`, closed/recommended): `DateTimeText` — Используй DateTimeText для даты и времени события в заданном формате.
+- **pluralText** (`@chucky23/design-system/react`, closed/recommended): `PluralText` — Используй PluralText для количества с формой one для 1 и other для остальных чисел, включая 0.
+- **ellipsisTooltip** (`@chucky23/design-system/react`, closed/recommended): `EllipsisTooltip` — Используй EllipsisTooltip для однострочной подписи, полный текст которой нужен при усечении. Ширину задаёт контейнер.
 - **platformSetup** (`@chucky23/design-system/react`, closed/recommended): `AnikinLabProvider` — Подключай AnikinLabProvider и preset.css до ручной настройки theme.css/tailwind.css/fonts.css. При CSP с nonce в style-src, например в Tauri, передай nonce через проп AnikinLabProvider nonce.
 - **productPatterns** (`@chucky23/design-system/patterns`, closed/recommended): `StatusTag` — Используй StatusTag для статуса сущности в meta страницы или панели документа до ручной сборки status tags. Page, Toolbar и MetricCard устарели и вынесены в legacyProductPatterns: страницу собирай из WorkspaceShell и WorkspacePage с одним типом экрана.
 - **states** (`@chucky23/design-system/react`, closed/supported): `Spinner`, `Skeleton`, `EmptyState`, `ErrorState` — Используй DS state components для loading, empty и error до кастомной fallback-разметки.
 - **actionControls** (`@chucky23/design-system/react`, escape-hatch/supported): `Button`, `IconButton`, `CopyButton`, `Toggle` — Используй Button для текстовых действий, IconButton label для действий только с иконкой, CopyButton для копирования текста и Toggle для pressed-state до raw button.
+- **focusScope** (`@chucky23/design-system/react`, escape-hatch/supported): `FocusScope` — Используй FocusScope для временной немодальной панели с циклом Tab и Shift+Tab. Передай ссылку на кнопку открытия, доступное имя группы и обработчик Escape. Для модального окна используй Dialog.
 - **metrics** (`@chucky23/design-system/recipes`, closed/recommended): `MetricRecipe` — Используй MetricRecipe для KPI-карточки и KpiGrid для групп до ручной сборки Card signal metrics.
 - **charts** (`@chucky23/design-system/recipes`, closed/recommended): `BurndownChartRecipe`, `ChartAreaRecipe` — Используй BurndownChartRecipe для burn-down и ChartAreaRecipe для area charts до низкоуровневой ChartContainer/Recharts-композиции.
 - **statusSelect** (`@chucky23/design-system/patterns`, closed/recommended): `StatusSelectPattern` — Используй StatusSelectPattern для async status transitions до кастомных Select/Popover state machines.
@@ -347,9 +443,9 @@
 - **toolbar** (`@chucky23/design-system/recipes/toolbar`, escape-hatch/supported): `ToolbarRecipe` — Используй ToolbarRecipe для filter/action bars до ручной flex-композиции с разделителями.
 - **dataTable** (`@chucky23/design-system/patterns/data-table-pattern`, hybrid/supported): `DataTablePattern` — Используй DataTablePattern для табличных регистров до ручной композиции Table + сортировка/фильтры.
 - **sectionStack** (`@chucky23/design-system/patterns/section-stack`, hybrid/supported): `SectionStack` — Используй SectionStack для группы секций с заголовками до ручного gap + headings.
-- **signalWorkspace** (`@chucky23/design-system/patterns/workspace`, hybrid/recommended): `WorkspaceShell`, `WorkspacePage`, `WorkspaceActions`, `DocumentWorkspace`, `RegistryWorkspace`, `SettingsWorkspace`, `OverviewWorkspace`, `DiagnosticsSummary` — Package-owned Neutral Zed UI («Нейтральный Zed») with calm document-first UX; explicit domain slots and controlled states. WorkspaceShell owns navigation; UX selection does not change brand. Read UX policies before implementation.
-- **boardWorkspace** (`@chucky23/design-system/patterns/board-workspace`, hybrid/recommended): `BoardWorkspace` — Тип экрана «доска»: панель коллекции та же, что у реестра; колонки, рамку карточки, перенос мышью и с клавиатуры и объявления задаёт пакет. Проект передаёт содержимое карточки и применяет BoardMove в onMove. Требует @dnd-kit.
-- **sortableTree** (`@chucky23/design-system/surfaces/sortable-tree`, hybrid/recommended): `SortableTree`, `SortableTreeTitle` — Дерево с перетаскиванием — вид реестра «Дерево» в слоте результатов RegistryWorkspace. Геометрию строки, перенос мышью и с клавиатуры, окно строк и объявления задаёт пакет; проект передаёт содержимое строки, название в нём — SortableTreeTitle, и применяет TreeMove в onMove. Требует @dnd-kit.
+- **signalWorkspace** (`@chucky23/design-system/patterns/workspace`, hybrid/recommended): `WorkspaceShell`, `WorkspacePage`, `WorkspaceActions`, `workspaceMenuItems`, `saveWorkspaceLayout`, `restoreWorkspaceLayout`, `DocumentWorkspace`, `RegistryWorkspace`, `SettingsWorkspace`, `OverviewWorkspace`, `DiagnosticsSummary` — Композиция «Нейтральный Zed»: WorkspaceShell владеет навигацией и прокруткой холста. Добавочные режимы: chrome=desktop для полей окна, width=wide для страницы, layout=discussion и activity.end для документа, textLayout=truncate для детали конструктора, motion=slide для WorkspaceBottomDock. Доменные данные и действия передаёт проект.
+- **boardWorkspace** (`@chucky23/design-system/patterns/board-workspace`, hybrid/recommended): `BoardWorkspace` — Тип экрана «доска»: панель коллекции та же, что у реестра; колонки, рамку карточки, перенос мышью и с клавиатуры и объявления задаёт пакет. Проект передаёт содержимое карточки и применяет BoardMove в onMove. Для columnSet передавай строковый label и отдельный необязательный декоративный icon опции. Требует @dnd-kit.
+- **sortableTree** (`@chucky23/design-system/surfaces/sortable-tree`, hybrid/recommended): `SortableTree`, `SortableTreeTitle` — Дерево с перетаскиванием — вид реестра «Дерево» в слоте результатов RegistryWorkspace. Геометрию строки, перенос мышью и с клавиатуры, окно строк и объявления задаёт пакет; проект передаёт содержимое строки, название в нём — SortableTreeTitle, и применяет TreeMove в onMove. moveRefusalPresentation=announcement оставляет объявление без плашки; moveMotion=branch анимирует перенос точечной ветки. Требует @dnd-kit.
 - **activityFeed** (`@chucky23/design-system/recipes/activity-feed`, closed/supported): `ActivityFeedRecipe` — Лента обсуждения или событий: записи передаются данными (author, time, content), раскладку задаёт пакет. Используй в activity документа и в разделах обзора вместо своей вёрстки списка.
 - **formComposition** (`@chucky23/design-system/react`, closed/recommended): `SegmentedControl`, `FormDisclosure`, `DialogSplit` — Используй SegmentedControl для 2–4 взаимоисключающих вариантов в формах, FormDisclosure для прогрессивного раскрытия второстепенных секций и DialogSplit для двухколоночных диалогов форма + предпросмотр до ручных CSS-сеток и слотовых оверрайдов.
 - **draftProtection** (`@chucky23/design-system/hooks`, closed/recommended): `DraftProtectionProvider`, `useDraftProtection`, `useGuardedTransition`, `useTransitionBlocker`, `useExitProtectionController` — Protect drafts with required revision and guarded transitions. Router/native/persistence remain caller adapters.

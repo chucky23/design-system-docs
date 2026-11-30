@@ -1,0 +1,1 @@
+var e=`/design-system-docs/assets/diamond-xBfMlLUa.svg`;export{e as t};
