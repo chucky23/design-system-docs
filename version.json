@@ -4,7 +4,7 @@
     "version": "12.2.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "482daebda10cae4c276c73bbb2b20387f57d3f2e",
+  "sourceSha": "9f9ae8e348eb9f21a077e9b8a121a85e6835fcf1",
   "archiveSha256": "499b758eb60728a8d8ada63400a08845ee7f87e0b05b8228736760898862060a",
   "routes": [
     "/installation",
@@ -53,6 +53,7 @@
     "/migration",
     "/deprecated",
     "/platform-support",
+    "/reference/transfer-register",
     "/reference",
     "/foundations",
     "/foundations/colors",
