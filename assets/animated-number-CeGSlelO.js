@@ -1,0 +1,7 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{$ as t,Fa as n,Kr as r,On as i,Q as a,lr as o,ri as s}from"./index-OyuUBOIV.js";var c=e();function l(){return(0,c.jsx)(r,{kind:`component`,route:`/components/animated-number`,description:`Показывает изменение счётчика прокруткой разрядов или перебором значений.`,usage:(0,c.jsx)(n,{use:[`Для видимых счётчиков, которые обновляются при изменении данных. При первом показе и при уменьшенном движении число появляется сразу.`],avoid:[]}),example:(0,c.jsx)(i,{code:`<AnimatedNumber value={1_284} />
+<AnimatedNumber value={4_750.8} decimals={1} mode="count-up" />`,gpuiCode:`use anikin_lab_gpui::prelude::DsAnimatedNumber;
+
+let roll = DsAnimatedNumber::new("roll", value);
+let count = DsAnimatedNumber::new("count", value * 3.7)
+    .decimals(1)
+    .count_up();`,children:(0,c.jsx)(a,{})}),imports:(0,c.jsx)(o,{from:`@chucky23/design-system/react`,names:[`AnimatedNumber`]}),api:(0,c.jsx)(t,{items:[{name:`AnimatedNumber`,props:[{name:`value`,type:`number`,required:!0,description:`Целевое значение. В дереве доступности обновляется сразу.`},{name:`decimals`,type:`number`,description:`От 0 до 1074 знаков после точки. По умолчанию 0.`},{name:`mode`,type:`"roll" | "count-up"`,description:`Прокрутка цифр или перебор значений. По умолчанию roll.`},{name:`animate`,type:`boolean`,description:`Отключи для мгновенного обновления. По умолчанию true.`}]}]}),related:(0,c.jsx)(s,{links:[{href:`/components/number-text`,label:`NumberText`,description:`Статическая числовая подпись.`}]})})}export{l as default};
