@@ -1,9 +1,9 @@
-# Anikin Lab (@chucky23/design-system v12.6.0)
+# Anikin Lab (@chucky23/design-system v12.7.0)
 
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
 - **Композиция экрана (ADR 0001):** каждый экран собирается из `WorkspaceShell` + `WorkspacePage` и одного из пяти типов экрана (`RegistryWorkspace`, `DocumentWorkspace`, `SettingsWorkspace`, `BoardWorkspace`, `OverviewWorkspace`). Ручная вёрстка каркаса запрещена.
-- **Покрытие платформ:** 1812 публичных элементов — React full: 1803, GPUI (`anikin-lab-gpui`) full: 1663, partial: 41.
+- **Покрытие платформ:** 1815 публичных элементов — React full: 1806, GPUI (`anikin-lab-gpui`) full: 1667, partial: 41.
 - **Подключение CSS:** `@import "@chucky23/design-system/preset.css";` и корневой `<AnikinLabProvider>`. Без хардкода цветов и inline-стилей.
 
 ## Канонические точки входа
@@ -53,15 +53,16 @@
 - [Иконки](/foundations/icons): Одна система значков на Hugeicons: сетка 24×24, штрих 1.5, круглые окончания и русская подпись по умолчанию.
 - [Иллюстрации](/foundations/illustrations): Рисунки пауз на языке «Слои и точки»: пустые состояния, ошибки и сцена конца ленты. — React: `EmptyProjectIllustration`, `EmptyListIllustration`, `EmptyBoardIllustration`, `LoadErrorIllustration`, `CrashIllustration`, `FeedEndScene`
 - [Движение](/foundations/motion): Четыре длительности, три пружины и четыре кривые: движение объясняет, что произошло, и не задерживает. — React: `ReducedMotionProvider`, `LazyLoad`, `AsyncView`, `SuspenseBoundary`, `Transition`, `PageTransition` (+15); GPUI (full): `MotionPreference`, `MotionSettings::set_reduced_motion`, `DsLazyLoad`, `DsLazyLoadState`, `DsAsyncView`
-- [Статусы и приоритеты](/foundations/workflow-tokens): Токены статусов, приоритетов и типов задач: цвет статуса, форма значка и точка типа.
+- [Токены задач](/foundations/workflow-tokens): CSS-токены статусов, приоритетов и типов задач: --status-*, --priority-* и --entity-*.
 - [Доступность](/foundations/accessibility): Что система гарантирует с клавиатуры и в контрасте и какая поддержка браузеров и дикторов заявлена. — React: `HighContrastMode`, `VisuallyHidden`, `AccessibleIcon`, `LiveRegion`, `Announcer`, `useAnnouncer` (+3); GPUI (full): `ThemeContrastPreference`, `Theme::set_high_contrast`, `DsVisuallyHidden`, `DsAccessibleIcon`, `DsLiveRegion`
 
 ### Знаки сущностей
 
-- [Обзор знаков](/signs): Знаки проектов, участников и процессов: из чего они собираются и сколько различимых знаков даёт система.
+- [Обзор знаков](/signs): Знаки участников, проектов, процессов и статусов: из чего они собираются и сколько различимых знаков даёт система.
 - [Люди и агенты](/signs/participants): «Фигурка»: все черты людей и роботов, 120 знаков людей и 1440 знаков агентов.
 - [Проекты](/signs/projects): Знак проекта: 28 узоров матрицы 3 × 3 на десять цветов палитры.
 - [Процессы](/signs/processes): «Орбита»: 50 орбит без цвета и в десяти цветах палитры.
+- [Статусы](/signs/statuses): Знак статуса: 6 встроенных статусов и 30 кольцевых форм на десять цветов палитры (300 вариантов).
 
 ## Экраны
 
@@ -293,7 +294,7 @@
 - [StatusTag](/components/status-tag): Статус задачи: значок и слово. Один вид статуса на всех экранах. — React: `StatusTag`; GPUI (full): `DsStatusTag`
 - [Tag](/components/tag): Метка для произвольного признака: цвет задаёт смысл, variant — вес. — React: `Tag`, `TagGroup`; GPUI (full): `DsTag`, `DsTagGroup`
 - [Toaster](/components/sonner): Тосты о результате операции: сохранено, не удалось, готово. — React: `toastIcons`, `Toaster`, `Snackbar`, `UndoToast`, `Notification`, `NotificationCenter` (+3); GPUI (full): `ToastTone`, `DsToastQueue`, `DsSnackbar`, `DsUndoToast`, `DsNotification`
-- [WorkflowIcon](/components/workflow-icon): Значок статуса задачи: кольцо и знак внутри. — React: `WorkflowIcon`, `WorkflowIconMessagesProvider`
+- [WorkflowIcon](/components/workflow-icon): Значок статуса задачи: кольцо и знак внутри. — React: `WorkflowIcon`, `WORKFLOW_GLYPHS`, `WORKFLOW_GLYPH_GROUPS`, `isWorkflowGlyphId`, `WorkflowIconMessagesProvider`; GPUI (full): `DsWorkflowIcon`, `DsWorkflowGlyph`, `DsWorkflowStatus`, `DsWorkflowGlyphGroup`, `DsWorkflowGlyph::from_id`
 - [WriteError](/components/write-error): Отказ записи на месте действия: причина и «Повторить» под полем, ввод остаётся. — React: `WriteError`, `InlineMessage`, `StatusMessage`, `SavingIndicator`, `SyncStatus`, `ConnectionStatus`; GPUI (full): `DsInlineMessage`, `DsStatusMessage`, `DsSavingIndicator`, `DsSyncStatus`, `DsConnectionStatus`
 
 ### Всплывающие окна

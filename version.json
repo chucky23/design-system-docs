@@ -1,11 +1,11 @@
 {
   "package": {
     "name": "@chucky23/design-system",
-    "version": "12.6.0",
+    "version": "12.7.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "11f934186c79829a1f57182781db4ca844047e59",
-  "archiveSha256": "561cbc86b7ce732696d8f4ae16f7cce9c280c2afe1d227195cf608d73e31cee7",
+  "sourceSha": "a7563ce2f8d5b2ff36fdae5cae1d1a97e90d8e54",
+  "archiveSha256": "b02f6d587677e674b4c8ece6dd66c24fd7a4c38355c805d41c0c7e57e6a53fa8",
   "routes": [
     "/installation",
     "/first-screen",
@@ -66,6 +66,7 @@
     "/signs/participants",
     "/signs/projects",
     "/signs/processes",
+    "/signs/statuses",
     "/foundations/motion",
     "/foundations/workflow-tokens",
     "/foundations/accessibility",
