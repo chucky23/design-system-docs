@@ -1,9 +1,0 @@
-import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{ji as t}from"./chunk-PLRC2EL5-CfZMxvo5.js";import{$a as n,Mt as r}from"./chunk-L4LWME77-BYBq4GyF.js";import{$ as i,Ia as a,On as o,ii as s,qr as c,ur as l}from"./index-D-h9dFuK.js";var u=e(),d=`Дизайн-ревью · вторник, вся продуктовая команда и приглашённые участники`;function f(){return(0,u.jsx)(c,{kind:`component`,route:`/components/ellipsis-tooltip`,description:`Показывает полный текст по наведению или при переходе клавишей Tab, если подпись не поместилась в строку.`,usage:(0,u.jsx)(a,{use:[`Для длинного названия в узком столбце, если важно прочитать его целиком.`],avoid:[{text:`Для текста, который должен быть виден целиком сразу.`,instead:{href:`/components/typography`,label:`Body`}}]}),example:(0,u.jsx)(o,{code:`<Body className={layoutClassName("max-w-64")}>
-  <EllipsisTooltip>${d}</EllipsisTooltip>
-</Body>`,gpuiCode:`use anikin_lab_gpui::prelude::DsEllipsisTooltip;
-use gpui::{div, px, ParentElement, Styled};
-
-let label = div().w(px(256.)).child(DsEllipsisTooltip::new(
-    "review-title",
-    "${d}",
-));`,children:(0,u.jsx)(r,{className:t(`max-w-64`),children:(0,u.jsx)(n,{children:d})})}),imports:(0,u.jsx)(l,{from:`@chucky23/design-system/react`,names:[`EllipsisTooltip`]}),api:(0,u.jsx)(i,{items:[{name:`EllipsisTooltip`,props:[{name:`children`,type:`string`,required:!0,description:`Полный текст подписи. Escape закрывает подсказку и сохраняет фокус.`}]}]}),related:(0,u.jsx)(s,{links:[{href:`/components/middle-ellipsis`,label:`MiddleEllipsis`,description:`Сохраняет начало и конец пути в узкой колонке.`}]})})}export{f as default};
