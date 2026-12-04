@@ -1,0 +1,6 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{Ii as t,On as n,ga as r,ii as i,ot as a,qr as o}from"./index-DUwTueHF.js";var s=e();function c(){return(0,s.jsx)(o,{kind:`guide`,route:`/components/center`,description:`Выравнивает содержимое по центру ограниченной области по двум осям.`,related:(0,s.jsx)(i,{links:[{href:`/components/flex`,label:`Flex`,description:`Распределяет пространство вдоль основной оси.`}]}),children:(0,s.jsx)(t,{id:`example`,label:`Пример`,description:`Одинаковое свободное пространство по сторонам и по вертикали удерживает подпись в центре рамки.`,children:(0,s.jsx)(n,{layout:`block`,code:`<div className="flex h-28 w-48 items-center justify-center">
+  <p>Нет записей</p>
+</div>`,gpuiCode:`use gpui::{div, px, ParentElement as _, Styled as _};
+
+let empty = div().flex().w(px(192.)).h(px(112.))
+    .items_center().justify_center().child("Нет записей");`,children:(0,s.jsx)(a,{border:!0,surface:`muted`,className:`flex h-28 w-48 max-w-full items-center justify-center`,children:(0,s.jsx)(r,{children:`Нет записей`})})})})})}export{c as default};

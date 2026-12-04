@@ -1,0 +1,10 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{$ as t,Ia as n,On as r,ii as i,qn as a,qr as o,ur as s}from"./index-DUwTueHF.js";var c=e();function l(){return(0,c.jsx)(o,{kind:`component`,route:`/components/floating-panel`,description:`Инспектор поверх страницы. Перетащите панель за заголовок, переместите стрелками или нажмите «Переместить» и выберите точку в окне.`,usage:(0,c.jsx)(n,{use:[`Для инспектора, положение которого пользователь меняет во время работы со страницей.`],avoid:[]}),example:(0,c.jsx)(r,{layout:`block`,code:`import { FloatingPanel } from "@chucky23/design-system/react"
+
+<FloatingPanel title="Инспектор" initialPosition={{ x: 720, y: 160 }}>
+  <p>Непрозрачность 100 %</p>
+</FloatingPanel>`,gpuiCode:`use anikin_lab_gpui::prelude::{DsFloatingPanel, DsText};
+use gpui::{point, px, ParentElement, Styled};
+
+let inspector = DsFloatingPanel::new("inspector", "Инспектор", point(px(720.), px(160.)))
+    .w(px(240.))
+    .child(DsText::new("Непрозрачность 100 %"));`,children:(0,c.jsx)(a,{})}),imports:(0,c.jsx)(s,{from:`@chucky23/design-system/react`,names:[`FloatingPanel`]}),api:(0,c.jsx)(t,{items:[{name:`FloatingPanel`,props:[{name:`title`,type:`string`,required:!0,description:`Заголовок и доступное имя панели.`},{name:`initialPosition`,type:`{ x: number; y: number }`,required:!0,description:`Координаты верхнего левого угла в пикселях CSS. Новые значения задают новое положение.`},{name:`onMove`,type:`(position: FloatingPanelPosition) => void`,description:`Получает координаты при переносе указателем или стрелками.`},{name:`className`,type:`string`,description:`Дополнительные классы панели. По умолчанию ширина равна 240 пикселям при базовом кегле.`},{name:`autoFocus`,type:`boolean`,defaultValue:`false`,description:`При открытии переводит фокус на заголовок.`},{name:`id`,type:`string`,description:`Идентификатор панели для связи с кнопкой открытия.`},{name:`children`,type:`ReactNode`,required:!0,description:`Прокручиваемое содержимое под заголовком.`}]}]}),related:(0,c.jsx)(i,{links:[{href:`/components/detail-panel`,label:`DetailPanel`,description:`Панель со свойствами сущности.`}]})})}export{l as default};
