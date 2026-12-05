@@ -1,5 +1,5 @@
 # Design System documentation
 
-Compiled documentation for @chucky23/design-system@12.8.1.
+Compiled documentation for @chucky23/design-system@12.8.2.
 
 https://chucky23.github.io/design-system-docs/
