@@ -1,11 +1,11 @@
 {
   "package": {
     "name": "@chucky23/design-system",
-    "version": "12.10.1",
+    "version": "12.11.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "e6203250bec5c44960fcf64ede4a0ce7231d77ec",
-  "archiveSha256": "9e41fb5e489baed2d47f7973874f67f9ccdcd9fda8c064ac1cee292639057f4c",
+  "sourceSha": "622bbaa0b4210de62b5d05c882cc6f01e1da0adf",
+  "archiveSha256": "7495b8172c2b44ae673615e4c62f70ea77809c00fa83fe6516520a669d988508",
   "routes": [
     "/installation",
     "/first-screen",
@@ -43,6 +43,7 @@
     "/agent-rules/milkdown",
     "/agent-rules/ux",
     "/agent-rules/eslint",
+    "/agent-rules/local-dev",
     "/agent-rules/jsdoc",
     "/agent-rules/app-tasks",
     "/agent-rules/app-chora",

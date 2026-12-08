@@ -1,6 +1,0 @@
-import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{An as t,Ri as n,Yr as r,oi as i,ot as a}from"./index-AeIHd5Ef.js";var o=e();function s(){return(0,o.jsx)(r,{kind:`guide`,route:`/components/inset`,description:`Оставляет одинаковое свободное пространство между рамкой и содержимым по четырём сторонам.`,related:(0,o.jsx)(i,{links:[{href:`/components/padding`,label:`Padding`,description:`Задаёт разные внутренние отступы.`}]}),children:(0,o.jsx)(n,{id:`example`,label:`Пример`,description:`У рамки 8 px свободного пространства вокруг внутренней области.`,children:(0,o.jsx)(t,{layout:`block`,code:`<div className="rounded-sm border border-border bg-muted p-2">
-  <p className="rounded-sm bg-card">Содержимое</p>
-</div>`,gpuiCode:`use anikin_lab_gpui::design_system::ActiveDesign as _;
-use gpui::{div, ParentElement as _, Styled as _};
-
-let frame = div().p(cx.design().spacing.md).child("Содержимое");`,children:(0,o.jsx)(a,{border:!0,surface:`muted`,className:`w-48 max-w-full p-2`,children:(0,o.jsx)(a,{surface:`card`,padding:`sm`,children:`Содержимое`})})})})})}export{s as default};
