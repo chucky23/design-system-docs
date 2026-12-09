@@ -1,4 +1,4 @@
-# Anikin Lab (@chucky23/design-system v12.11.0)
+# Anikin Lab (@chucky23/design-system v12.12.0)
 
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
@@ -481,7 +481,7 @@
 - **platformSetup** (`@chucky23/design-system/react`, closed/recommended): `AnikinLabProvider` — Подключай AnikinLabProvider и preset.css до ручной настройки theme.css/tailwind.css/fonts.css. При CSP с nonce в style-src, например в Tauri, передай nonce через проп AnikinLabProvider nonce.
 - **productPatterns** (`@chucky23/design-system/patterns`, closed/recommended): `StatusTag` — Используй StatusTag для статуса сущности в meta страницы или панели документа до ручной сборки status tags. Page, Toolbar и MetricCard устарели и вынесены в legacyProductPatterns: страницу собирай из WorkspaceShell и WorkspacePage с одним типом экрана.
 - **states** (`@chucky23/design-system/react`, closed/supported): `Spinner`, `Skeleton`, `EmptyState`, `ErrorState` — Используй DS state components для loading, empty и error до кастомной fallback-разметки.
-- **actionControls** (`@chucky23/design-system/react`, escape-hatch/supported): `Button`, `IconButton`, `CopyButton`, `Toggle` — Используй Button для текстовых действий, IconButton label для действий только с иконкой, CopyButton для копирования текста и Toggle для pressed-state до raw button.
+- **actionControls** (`@chucky23/design-system/react`, escape-hatch/supported): `Button`, `IconButton`, `CopyButton`, `Toggle` — Используй Button для текстовых действий, IconButton label для действий только с иконкой, CopyButton для копирования текста и Toggle для pressed-state до raw button. Любая кнопка Button или IconButton с DeleteIcon обязана задавать tone="danger".
 - **focusScope** (`@chucky23/design-system/react`, escape-hatch/supported): `FocusScope` — Используй FocusScope для временной немодальной панели с циклом Tab и Shift+Tab. Передай ссылку на кнопку открытия, доступное имя группы и обработчик Escape. Для модального окна используй Dialog.
 - **metrics** (`@chucky23/design-system/recipes`, closed/recommended): `MetricRecipe` — Используй MetricRecipe для KPI-карточки и KpiGrid для групп до ручной сборки Card signal metrics.
 - **charts** (`@chucky23/design-system/recipes`, closed/recommended): `BurndownChartRecipe`, `ChartAreaRecipe` — Используй BurndownChartRecipe для burn-down и ChartAreaRecipe для area charts до низкоуровневой ChartContainer/Recharts-композиции.
