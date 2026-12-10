@@ -1,4 +1,4 @@
-# Anikin Lab (@chucky23/design-system v12.12.0)
+# Anikin Lab (@chucky23/design-system v12.13.0)
 
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
@@ -443,7 +443,7 @@
 - [Интеграция Milkdown Crepe](/agent-rules/milkdown): Подключение @chucky23/design-system/integrations/milkdown и milkdown.css, жизненный цикл редактора.
 - [UX-контракт экранов и ds:ux](/agent-rules/ux): Выбор типа экрана, changePolicies (draft/staged/immediate), клавиатура, перетаскивание и design-system.ux.json.
 - [Пресет ESLint, CSS-аудит и тестирование](/agent-rules/eslint): Правила @chucky23/ds, пресеты recommended/strict, локальные UI-баррели, CSS-сканер и @chucky23/design-system/testing.
-- [Локальная разработка с неопубликованной DS](/agent-rules/local-dev): Синхронизация локальных правок design-system в потребители через chucky-ds-local и локальный оверлей крейта без публикации в GitHub Packages.
+- [Локальная разработка с неопубликованной DS](/agent-rules/local-dev): Автоматический детерминированный выбор источника design-system (chucky-ds-local ensure для Web/Tauri и gpui-status для GPUI), флаги CHUCKY_DS_MODE=registry и --strict-registry.
 - [Стандарт JSDoc для компонентов](/agent-rules/jsdoc): Оформление JSDoc, @remarks, @example и пропсов для публичных экспортов пакета.
 - [Приложение Tasks](/agent-rules/app-tasks): Доменные отличия и блоки @chucky23/design-system/apps/tasks.
 - [Приложение Chora (GPUI)](/agent-rules/app-chora): Нативная платформа Rust + GPUI, токены холста Chora и блоки apps/chora.
