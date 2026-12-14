@@ -4,8 +4,8 @@
     "version": "12.14.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "fcc7397d50b61766931c2f55de06fc1cc2d1ed64",
-  "archiveSha256": "051e8df8b476ea51434c18694a437c84ee0756f64c1c996dc9fcfc8da11d21c6",
+  "sourceSha": "7d59d9c89b56bfe62758738431ccea28a093bdb1",
+  "archiveSha256": "73e7ac61bb700c3b71227064c096329b9493ae88a96f909f124445e5bbb9a9f4",
   "routes": [
     "/installation",
     "/first-screen",
@@ -54,7 +54,6 @@
     "/migration",
     "/deprecated",
     "/platform-support",
-    "/reference/transfer-register",
     "/reference",
     "/foundations",
     "/foundations/colors",
@@ -326,6 +325,7 @@
     "/patterns/sprint-operations-target",
     "/getting-started",
     "/ely-components",
+    "/reference/transfer-register",
     "/recipes",
     "/patterns",
     "/surfaces",
