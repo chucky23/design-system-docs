@@ -3,7 +3,7 @@
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
 - **Композиция экрана (ADR 0001):** каждый экран собирается из `WorkspaceShell` + `WorkspacePage` и одного из пяти типов экрана (`RegistryWorkspace`, `DocumentWorkspace`, `SettingsWorkspace`, `BoardWorkspace`, `OverviewWorkspace`). Ручная вёрстка каркаса запрещена.
-- **Покрытие платформ:** 1815 публичных элементов — React full: 1806, GPUI (`anikin-lab-gpui`) full: 1667, partial: 41.
+- **Покрытие платформ:** 1815 публичных элементов — React full: 1806, GPUI (`anikin-lab-gpui`) full: 1669, partial: 41.
 - **Подключение CSS:** `@import "@chucky23/design-system/preset.css";` и корневой `<AnikinLabProvider>`. Без хардкода цветов и inline-стилей.
 
 ## Канонические точки входа

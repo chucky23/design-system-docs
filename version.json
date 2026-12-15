@@ -4,8 +4,8 @@
     "version": "12.14.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "269c0968ce64f9796d1dde7b180376971824b64d",
-  "archiveSha256": "6e910e4f39782e2d7049c08f102e1b205bcdf0320c5307fc36b0a169c955b558",
+  "sourceSha": "8d82377c5791e769d0e2dc00ee30164e3d115e72",
+  "archiveSha256": "5e66912fbb7f07202890b68478f81e7b5cecd487d5d9d88b8851bc8cff79c631",
   "routes": [
     "/installation",
     "/first-screen",
