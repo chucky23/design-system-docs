@@ -105,7 +105,7 @@
 ### Панель над содержимым
 
 - [ToolbarRecipe](/recipes/toolbar): Панель над списком: название, пояснение, действия справа и ряд фильтров. — React: `ToolbarRecipe`; GPUI (full): `DsToolbar`, `DsScopebar`
-- [ActionClusterRecipe](/recipes/action-cluster): Группа команд с общим расстоянием и вторичной подписью справа. — React: `ActionClusterRecipe`; GPUI (full): `DsActionCluster`
+- [ActionClusterRecipe](/recipes/action-cluster): Группа связанных команд с общим шагом 8 px и необязательной вторичной подписью. — React: `ActionClusterRecipe`; GPUI (full): `DsActionCluster`, `DsActionClusterAlign`, `DsActionClusterFlow`
 
 ### Строка записи
 
