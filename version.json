@@ -1,11 +1,11 @@
 {
   "package": {
     "name": "@chucky23/design-system",
-    "version": "12.14.0",
+    "version": "12.15.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "66c5c2a7abe7dc496a3628bcd3a17aae1f6bf850",
-  "archiveSha256": "046b56016be327126740f7f0c12bacf131cd2051581eda05ea42017f870fc04f",
+  "sourceSha": "f058fc89afd2abb5b45b0fab6d3940ed9af727c4",
+  "archiveSha256": "dddd9711a4e0c4a865ffa920a8fcb0da02b6535f73cf13751b347fd6823b2eb6",
   "routes": [
     "/installation",
     "/first-screen",
