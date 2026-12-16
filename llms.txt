@@ -3,7 +3,7 @@
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
 - **Композиция экрана (ADR 0001):** каждый экран собирается из `WorkspaceShell` + `WorkspacePage` и одного из пяти типов экрана (`RegistryWorkspace`, `DocumentWorkspace`, `SettingsWorkspace`, `BoardWorkspace`, `OverviewWorkspace`). Ручная вёрстка каркаса запрещена.
-- **Покрытие платформ:** 1815 публичных элементов — React full: 1806, GPUI (`anikin-lab-gpui`) full: 1669, partial: 41.
+- **Покрытие платформ:** 1815 публичных элементов — React full: 1806, GPUI (`anikin-lab-gpui`) full: 1670, partial: 40.
 - **Подключение CSS:** `@import "@chucky23/design-system/preset.css";` и корневой `<AnikinLabProvider>`. Без хардкода цветов и inline-стилей.
 
 ## Канонические точки входа
@@ -161,7 +161,7 @@
 - [ActionBar](/components/action-bars): Панели команд: ActionBar, BulkActionBar, ActionSheet и QuickActions. — React: `ActionBar`, `BulkActionBar`, `ActionSheet`, `QuickActions`; GPUI (full): `DsActionBar`, `DsBulkActionBar`, `DsActionSheet`, `DsQuickActions`
 - [ActionButtons](/components/action-buttons): Специализированные кнопки: FloatingActionButton, ConfirmButton, HoldToConfirm, ShareButton, CloseButton, BackButton и MoreButton. — React: `FloatingActionButton`, `ConfirmButton`, `HoldToConfirm`, `ShareButton`, `CloseButton`, `BackButton` (+1); GPUI (full): `DsFloatingActionButton`, `DsConfirmButton`, `DsHoldToConfirm`, `DsShareButton`, `DsCloseButton`
 - [Button](/components/button): Запускает действие. Тон задаёт смысл, вариант — вес на экране. — React: `Button`, `IconButton`; GPUI (full): `DsButton`, `DsIconButton`
-- [ButtonGroup](/components/button-group): Стыкует разнородные контролы — кнопки, Input, Select и разделители — в одну полосу без двойных рамок. — React: `SplitButton`, `ButtonGroup`, `ButtonGroupSeparator`, `ButtonGroupText`; GPUI (full): `DsSplitButton`, `DsButtonGroup`, `DsButtonGroupOrientation`, `DsButtonGroupSeparator`
+- [ButtonGroup](/components/button-group): Стыкует разнородные контролы — кнопки, Input, Select и разделители — в одну полосу без двойных рамок. — React: `SplitButton`, `ButtonGroup`, `ButtonGroupSeparator`, `ButtonGroupText`; GPUI (full): `DsSplitButton`, `DsButtonGroup`, `DsButtonGroupOrientation`, `DsButtonGroupSeparator`, `DsButtonGroupText`
 - [Command](/components/command): Палитра команд с поиском и навигацией стрелками. — React: `Command`, `CommandFooter`, `CommandDialog`, `CommandInput`, `CommandList`, `CommandEmpty` (+4); GPUI (full): `DsCommand`, `DsCommandDialog`, `DsCommand::placeholder`, `DsCommand::empty_text`, `DsCommandGroup`
 - [CommandPalette](/components/palettes): Палитры перехода и поиска: GoToLine, JumpTo, CommandPalette, QuickOpen, QuickSwitcher, SearchPalette, SpotlightSearch и QuickLauncher. — React: `fuzzyMatch`, `parseGoToLine`, `GoToLine`, `JumpTo`, `CommandPalette`, `QuickOpen` (+4); GPUI (full): `fuzzy_match`, `parse_go_to_line`, `DsGoToLine`, `DsJumpTo`, `DsCommandPalette`
 - [CommandToolbar](/components/command-toolbar): Группирует команды и позволяет переходить между ними стрелками. — React: `CommandToolbar`, `ToolbarGroup`, `ToolbarSeparator`, `createHistory`, `useHistory`; GPUI (full): `DsToolbar`, `DsActionCluster`, `DsToolbarSeparator`, `DsHistory`
