@@ -4,7 +4,7 @@
     "version": "12.16.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "b7bad6d9b079c8a9428c8aa1632d0ffdc307ce1e",
+  "sourceSha": "6219d024fe027ee9834907752eddb9cf387d5d4a",
   "archiveSha256": "edb8980653fe658145533e9d73f61b8da3d38b9756c327192b546406febbd054",
   "routes": [
     "/installation",
@@ -195,6 +195,11 @@
     "/components/document-editor",
     "/components/document-editor/page",
     "/components/document-editor/text",
+    "/components/document-editor/headings",
+    "/components/document-editor/body",
+    "/components/document-editor/list",
+    "/components/document-editor/inline-code",
+    "/components/document-editor/section-labels",
     "/components/document-editor/lists",
     "/components/document-editor/callouts",
     "/components/document-editor/layout",
