@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{st as t,zi as n}from"./index-zicqrgCX.js";var r=e();function i(){return(0,r.jsx)(t,{className:`h-full [&_[data-slot=docs-screen-tasks]]:h-full! [&_[data-slot=docs-screen-tasks]]:rounded-none! [&_[data-slot=docs-screen-tasks]]:border-0!`,children:(0,r.jsx)(n,{})})}export{i as default};
