@@ -1,11 +1,11 @@
 {
   "package": {
     "name": "@chucky23/design-system",
-    "version": "12.15.0",
+    "version": "12.16.0",
     "registry": "https://npm.pkg.github.com"
   },
-  "sourceSha": "00b5bc60bfe5ce3d1cc8f2414934690ec417b970",
-  "archiveSha256": "77ad9c059b6baa019c0a4883704f0c6ff8637e00344921f97848d1f0dbbd950d",
+  "sourceSha": "ede2d4eabbdb055296e5f46202369fca5d782799",
+  "archiveSha256": "3ebb7665b35d2656f50e341a22bd4dc52db85cb2656e67111334d6541837f927",
   "routes": [
     "/installation",
     "/first-screen",
@@ -27,6 +27,7 @@
     "/agent-rules/layout",
     "/agent-rules/color",
     "/agent-rules/typography",
+    "/agent-rules/document",
     "/agent-rules/tokens",
     "/agent-rules/motion",
     "/agent-rules/iconography",
@@ -191,6 +192,7 @@
     "/components/highlight",
     "/components/blockquote",
     "/components/markdown",
+    "/components/document-editor",
     "/components/documents-editor",
     "/components/message-scroller",
     "/components/move-to-dialog",
