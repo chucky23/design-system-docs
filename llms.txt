@@ -281,6 +281,19 @@
 - [Совместная работа](/components/collaboration): Совместная работа: PresenceAvatars, LiveIndicator, FollowMode, RemoteCursor, CollabCommentThread, Reactions, Annotation, TrackChanges, ShareDialog и ActivityLog. — React: `PresenceAvatars`, `LiveIndicator`, `FollowMode`, `RemoteCursor`, `RemoteSelection`, `CollabCommentThread` (+19); GPUI (full): `DsPresenceAvatars`, `DsLiveIndicator`, `DsFollowMode`, `DsRemoteCursor`, `DsRemoteSelection`
 - [Управление проектами](/components/project-management): Проектные компоненты: PriorityIndicator, IssueIdBadge, StatusSelect, AssigneePicker, DueDatePicker, TaskList, SubtaskList, SprintBoard, TaskDetailPanel, LabelManager, TimelineView, Roadmap, BurndownChart, MilestoneProgress, WorkloadView, TimeTracker и PomodoroTimer. — React: `PriorityIndicator`, `IssueIdBadge`, `StatusSelect`, `AssigneePicker`, `DueDatePicker`, `TaskItem` (+17); GPUI (full): `DsPriorityIndicator`, `DsIssueIdBadge`, `DsStatusSelect`, `DsAssigneePicker`, `DsDueDatePicker`
 
+### Текстовый редактор
+
+- [Текстовый редактор](/components/document-editor): Выбери блок или начни со страницы документа. В примерах есть код для React, параметры и обработчики событий. За ввод, выделение текста и сохранение отвечает приложение.
+- [Заголовки и текст](/components/document-editor/text): Уровни заголовков, абзацы и стили внутри строки. — React: `DocRun`, `DocParagraph`, `DocHeading`; GPUI (full): `DsDocRun`, `DsDocParagraph`, `DsDocHeading`
+- [Меню блоков](/components/document-editor/menus): Вставка по «/», поиск и действия с выбранным блоком. — React: `BlockInsertMenu`, `DEFAULT_BLOCK_INSERT_ITEMS`, `BlockActionMenu`; GPUI (full): `DsBlockInsertMenu`, `default_block_insert_items`, `DsBlockActionMenu`
+- [Перенос блоков](/components/document-editor/gutter): Действия слева от текста, выделение и место вставки. — React: `DocBlockRow`, `BlockDragPreview`; GPUI (full): `DsDocBlockRow`, `DsBlockDragPreview`
+- [Составные блоки](/components/document-editor/layout): Таблицы, колонки, изображения, код и формулы. — React: `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`; GPUI (full): `DsDocCodeBlock`, `DsDocImage`, `DsDocTable`, `DsDocColumns`, `DsDocMath`
+- [Списки и задачи](/components/document-editor/lists): Нумерация, вложенность, флажки и сворачиваемые блоки. — React: `DocListItem`, `DocToggle`; GPUI (full): `DsDocListItem`, `DsDocToggle`
+- [Ссылки и упоминания](/components/document-editor/links): Правка адреса, предпросмотр страницы и поиск по «@». — React: `DocPageLink`, `DocLinkPopover`, `DocMentionMenu`, `DocLinkPreview`; GPUI (full): `DsDocPageLink`, `DsDocLinkPopover`, `DsDocMentionMenu`, `DsDocLinkPreview`
+- [Страница документа](/components/document-editor/page): Шапка, обложка, свойства и ширина текстовой колонки. — React: `DocPageHeader`, `DocumentView`; GPUI (full): `DsDocPageHeader`, `DsDocumentView`
+- [Форматирование](/components/document-editor/formatting): Панель выделения, цвет текста и подсветка фона. — React: `DOCUMENT_COLORS`, `DOCUMENT_COLOR_PALETTE`, `DOCUMENT_COLOR_LABELS`, `documentColorLabel`, `getDocumentColorTextVar`, `getDocumentColorFaintVar` (+2); GPUI (full): `DsDocumentColor`, `DsFormatToolbar`, `DsDocColorPicker`
+- [Цитаты и выноски](/components/document-editor/callouts): Цитаты, пять видов выносок и разделители. — React: `DocQuote`, `DocCallout`, `DocDivider`; GPUI (full): `DsDocQuote`, `DsDocCallout`, `DsDocDivider`
+
 ### Статус и обратная связь
 
 - [AttentionDot](/components/attention-dot): Рука рядом с названием: где-то ждёт твой ход. — React: `AttentionDot`, `AttentionFlash`; GPUI (full): `DsAttentionDot`
@@ -370,30 +383,6 @@
 - [Кнопки окна](/components/window-controls): Закрытие, сворачивание и изменение размера окна. — React: `PlatformStyleProvider`, `IconThemeProvider`, `FileIcon`, `VibrancyBackground`, `WindowControls`, `NavigationRail` (+16); GPUI (full): `DsWindowControlsPlatform`, `DsIconTheme`, `DsFileIcon`, `DsVibrancyBackground`, `DsVibrancyMaterial`
 - [Раскладка рабочего пространства](/components/workspace-layout): Сохраняет и восстанавливает вкладки дока и дерево редакторов. — React: `saveWorkspaceLayout`, `restoreWorkspaceLayout`; GPUI (full): `DsWorkspaceLayout::capture`, `DsWorkspaceLayout::restore`
 - [Системное меню](/components/native-menu): Команды рабочего пространства в системном меню настольного приложения. — React: `workspaceMenuItems`, `JumpList`, `TrayIcon`, `TrayMenu`, `DockBadge`, `SystemNotification` (+1); GPUI (full): `DsJumpList`, `DsTrayIcon`, `DsTrayMenu`, `DsDockBadge`, `DsSystemNotification`
-
-## Текстовый редактор
-
-Начни со страницы документа или выбери отдельный блок. В каждом примере есть код для React, параметры компонентов и обработчики событий. За ввод, выделение текста и сохранение отвечает движок приложения.
-
-- [Текстовый редактор](/components/document-editor)
-
-### Страница и текст
-
-- [Страница документа](/components/document-editor/page): Шапка, обложка, свойства и ширина текстовой колонки. — React: `DocPageHeader`, `DocumentView`; GPUI (full): `DsDocPageHeader`, `DsDocumentView`
-- [Заголовки и текст](/components/document-editor/text): Уровни заголовков, абзацы и стили внутри строки. — React: `DocRun`, `DocParagraph`, `DocHeading`; GPUI (full): `DsDocRun`, `DsDocParagraph`, `DsDocHeading`
-- [Списки и задачи](/components/document-editor/lists): Нумерация, вложенность, флажки и сворачиваемые блоки. — React: `DocListItem`, `DocToggle`; GPUI (full): `DsDocListItem`, `DsDocToggle`
-
-### Блоки документа
-
-- [Цитаты и выноски](/components/document-editor/callouts): Цитаты, пять видов выносок и разделители. — React: `DocQuote`, `DocCallout`, `DocDivider`; GPUI (full): `DsDocQuote`, `DsDocCallout`, `DsDocDivider`
-- [Составные блоки](/components/document-editor/layout): Таблицы, колонки, изображения, код и формулы. — React: `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`; GPUI (full): `DsDocCodeBlock`, `DsDocImage`, `DsDocTable`, `DsDocColumns`, `DsDocMath`
-- [Перенос блоков](/components/document-editor/gutter): Действия слева от текста, выделение и место вставки. — React: `DocBlockRow`, `BlockDragPreview`; GPUI (full): `DsDocBlockRow`, `DsBlockDragPreview`
-
-### Команды редактора
-
-- [Меню блоков](/components/document-editor/menus): Вставка по «/», поиск и действия с выбранным блоком. — React: `BlockInsertMenu`, `DEFAULT_BLOCK_INSERT_ITEMS`, `BlockActionMenu`; GPUI (full): `DsBlockInsertMenu`, `default_block_insert_items`, `DsBlockActionMenu`
-- [Форматирование](/components/document-editor/formatting): Панель выделения, цвет текста и подсветка фона. — React: `DOCUMENT_COLORS`, `DOCUMENT_COLOR_PALETTE`, `DOCUMENT_COLOR_LABELS`, `documentColorLabel`, `getDocumentColorTextVar`, `getDocumentColorFaintVar` (+2); GPUI (full): `DsDocumentColor`, `DsFormatToolbar`, `DsDocColorPicker`
-- [Ссылки и упоминания](/components/document-editor/links): Правка адреса, предпросмотр страницы и поиск по «@». — React: `DocPageLink`, `DocLinkPopover`, `DocMentionMenu`, `DocLinkPreview`; GPUI (full): `DsDocPageLink`, `DsDocLinkPopover`, `DsDocMentionMenu`, `DsDocLinkPreview`
 
 ## Приложения
 
