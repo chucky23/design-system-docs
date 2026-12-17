@@ -3,7 +3,7 @@
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
 - **Композиция экрана (ADR 0001):** каждый экран собирается из `WorkspaceShell` + `WorkspacePage` и одного из пяти типов экрана (`RegistryWorkspace`, `DocumentWorkspace`, `SettingsWorkspace`, `BoardWorkspace`, `OverviewWorkspace`). Ручная вёрстка каркаса запрещена.
-- **Покрытие платформ:** 1847 публичных элементов — React full: 1838, GPUI (`anikin-lab-gpui`) full: 1685, partial: 57.
+- **Покрытие платформ:** 1852 публичных элементов — React full: 1843, GPUI (`anikin-lab-gpui`) full: 1689, partial: 58.
 - **Подключение CSS:** `@import "@chucky23/design-system/preset.css";` и корневой `<AnikinLabProvider>`. Без хардкода цветов и inline-стилей.
 
 ## Канонические точки входа
@@ -274,30 +274,33 @@
 - [Typewriter](/components/typewriter): Раскрывает фразу по графемам, сохраняя составные эмодзи и иероглифы целиком. — React: `Typewriter`; GPUI (full): `DsTypewriter`
 - [Watchlist](/components/finance-markets): Рыночные и портфельные финансовые компоненты: Watchlist, SymbolSearch, MarketHeatmap, SectorTreemap, Screener, MarketOverview, PortfolioSummary, DividendTable, CurrencyConverter и CandleCountdown. — React: `Watchlist`, `SymbolBadge`, `SymbolSearch`, `MarketHeatmap`, `SectorTreemap`, `Screener` (+17); GPUI (full): `DsWatchlist`, `DsWatchlistItem`, `DsSymbolBadge`, `DsSymbolSearch`, `DsFinanceSymbol`
 
+### Типографика
+
+- [TypographyProvider](/components/typography): Общие компоненты текста для интерфейса и документа. — React: `TypographyProvider`; GPUI (partial): `DsTextContext`
+- [Blockquote](/components/blockquote): Цитата с боковой линией и форматированные фрагменты DocQuote. — React: `Blockquote`, `DocQuote`; GPUI (full): `DsBlockquote`, `DsDocQuote`
+- [CodeBlock](/components/code-block): Подсветка, копирование и блок кода DocCodeBlock в редакторе. — React: `SyntaxThemeProvider`, `CodeBlock`, `DocCodeBlock`; GPUI (full): `DsSyntaxThemeId`, `ds_syntax_themes`, `DsCodeBlock`, `highlight_code_line`, `DsDocCodeBlock`
+- [Heading](/components/document-editor/headings): Уровни H1–H6, заголовки разделов и пустые заголовки DocHeading. — React: `H1`, `H2`, `H3`, `H4`, `H5`, `H6` (+2); GPUI (full): `DsHeading::h1`, `DsHeading::h2`, `DsHeading::h3`, `DsHeading::h4`, `DsHeading::h5`
+- [Highlight](/components/highlight): Выделяет совпадения запроса в тексте. — React: `Highlight`; GPUI (full): `DsHighlight`
+- [InlineCode](/components/document-editor/inline-code): Команда внутри строки, ключ записи EntityId и фрагмент DocRun с кодом. — React: `EntityId`, `InlineCode`; GPUI (full): `DsText::entity_id`, `DsText::inline_code`
+- [Latex](/components/latex): Формула TeX в строке MathInline и блок документа DocMath. — React: `Latex`, `MathInline`, `parseLatex`, `DocMath`; GPUI (full): `DsLatex`, `DsMathInline`, `parse_latex`, `DsMathError`, `DsDocMath`
+- [List](/components/document-editor/list): Маркеры, нумерация, вложенные пункты ListItem и задачи DocListItem. — React: `List`, `ListItem`, `DocListItem`; GPUI (full): `DsList`, `DsListItem`, `DsDocListItem`
+- [Paragraph](/components/document-editor/text): Абзацы, выделение фрагментов через DocRun и подсказки в DocParagraph. — React: `DocRun`, `DocParagraph`, `Paragraph`; GPUI (full): `DsDocRun`, `DsDocParagraph`, `DsTextContext`
+- [SubsectionHeader](/components/document-editor/section-labels): Заголовок с действиями и короткая подпись EyebrowLabel. — React: `SubsectionHeader`, `EyebrowLabel`; GPUI (full): `DsSectionHeader`, `DsOverline`
+- [Text](/components/document-editor/body): Текст в строке, ссылки Link, варианты Body, Lead и Muted. — React: `Body`, `Lead`, `Muted`, `Text`, `Link`; GPUI (full): `DsText::body`, `DsText::lead`, `DsText::muted`, `DsText`, `DsLink`
+
 ### Текстовый редактор
 
-- [Текстовый редактор](/components/document-editor): Выбери компоненты для текста интерфейса, собери документ из блоков или подключи редактор Markdown.
+- [Текстовый редактор](/components/document-editor): Собери документ из блоков, добавь меню вставки и форматирование или подключи редактор Markdown.
 - [BlockInsertMenu](/components/document-editor/menus): Вставка по «/» и действия с текущим блоком через BlockActionMenu. — React: `BlockInsertMenu`, `DEFAULT_BLOCK_INSERT_ITEMS`, `BlockActionMenu`; GPUI (full): `DsBlockInsertMenu`, `default_block_insert_items`, `DsBlockActionMenu`
-- [Blockquote](/components/blockquote): Выделяет цитату в документе боковой линией. — React: `Blockquote`; GPUI (full): `DsBlockquote`
-- [Body](/components/document-editor/body): Body, Lead и Muted. Цвет, ссылки, выравнивание, выделение и усечение текста. — React: `Body`, `Lead`, `Muted`; GPUI (full): `DsText::body`, `DsText::lead`, `DsText::muted`
-- [CodeBlock](/components/code-block): Блок кода с подсветкой и копированием. — React: `SyntaxThemeProvider`, `CodeBlock`; GPUI (full): `DsSyntaxThemeId`, `ds_syntax_themes`, `DsCodeBlock`, `highlight_code_line`
 - [DocBlockRow](/components/document-editor/gutter): Действия в строке, выделение, линия вставки и BlockDragPreview. — React: `DocBlockRow`, `BlockDragPreview`; GPUI (full): `DsDocBlockRow`, `DsBlockDragPreview`
-- [DocCallout](/components/document-editor/callouts): Цитаты DocQuote, пять видов выносок и разделитель DocDivider. — React: `DocQuote`, `DocCallout`, `DocDivider`; GPUI (full): `DsDocQuote`, `DsDocCallout`, `DsDocDivider`
-- [DocColumns](/components/document-editor/layout): DocTable, DocImage, DocCodeBlock и DocMath в колонках документа. — React: `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`; GPUI (full): `DsDocCodeBlock`, `DsDocImage`, `DsDocTable`, `DsDocColumns`, `DsDocMath`
+- [DocCallout](/components/document-editor/callouts): Пять видов выносок и разделитель DocDivider. — React: `DocCallout`, `DocDivider`; GPUI (full): `DsDocCallout`, `DsDocDivider`
+- [DocColumns](/components/document-editor/layout): Таблица DocTable и иллюстрация DocImage в соседних колонках. — React: `DocImage`, `DocTable`, `DocColumns`; GPUI (full): `DsDocImage`, `DsDocTable`, `DsDocColumns`
 - [DocLinkPopover](/components/document-editor/links): Правка адреса, DocLinkPreview, DocPageLink и поиск по «@» в DocMentionMenu. — React: `DocPageLink`, `DocLinkPopover`, `DocMentionMenu`, `DocLinkPreview`; GPUI (full): `DsDocPageLink`, `DsDocLinkPopover`, `DsDocMentionMenu`, `DsDocLinkPreview`
-- [DocListItem](/components/document-editor/lists): Нумерация, задачи и раскрываемые строки DocToggle. — React: `DocListItem`, `DocToggle`; GPUI (full): `DsDocListItem`, `DsDocToggle`
-- [DocParagraph](/components/document-editor/text): DocHeading и DocParagraph задают структуру. DocRun оформляет фрагмент строки. — React: `DocRun`, `DocParagraph`, `DocHeading`; GPUI (full): `DsDocRun`, `DsDocParagraph`, `DsDocHeading`
+- [DocToggle](/components/document-editor/lists): Раскрываемая инструкция рядом с задачей. — React: `DocToggle`; GPUI (full): `DsDocToggle`
 - [DocumentView](/components/document-editor/page): Шапка, обложка, свойства и ширина текстовой колонки. — React: `DocPageHeader`, `DocumentView`; GPUI (full): `DsDocPageHeader`, `DsDocumentView`
 - [FormatToolbar](/components/document-editor/formatting): Начертание, цвет текста и подсветка через DocColorPicker. — React: `DOCUMENT_COLORS`, `DOCUMENT_COLOR_PALETTE`, `DOCUMENT_COLOR_LABELS`, `documentColorLabel`, `getDocumentColorTextVar`, `getDocumentColorFaintVar` (+2); GPUI (full): `DsDocumentColor`, `DsFormatToolbar`, `DsDocColorPicker`
-- [H1–H6](/components/document-editor/headings): Заголовки экрана и разделов, семантические уровни и оформление. — React: `H1`, `H2`, `H3`, `H4`, `H5`, `H6`; GPUI (full): `DsHeading::h1`, `DsHeading::h2`, `DsHeading::h3`, `DsHeading::h4`, `DsHeading::h5`
-- [Highlight](/components/highlight): Выделяет совпадения запроса в тексте. — React: `Highlight`; GPUI (full): `DsHighlight`
-- [InlineCode](/components/document-editor/inline-code): Команда внутри строки и ключ записи EntityId. — React: `EntityId`, `InlineCode`; GPUI (full): `DsText::entity_id`, `DsText::inline_code`
-- [Latex](/components/latex): Показывает формулу TeX отдельным блоком или в строке через MathInline. — React: `Latex`, `MathInline`, `parseLatex`; GPUI (full): `DsLatex`, `DsMathInline`, `parse_latex`, `DsMathError`
-- [List](/components/document-editor/list): Маркеры, нумерация и вложенные пункты ListItem. — React: `List`, `ListItem`; GPUI (full): `DsList`, `DsListItem`
 - [Markdown](/components/markdown): Показывает текст документа из Markdown: абзацы, списки, цитаты, код и таблицы. — React: `Markdown`
 - [MarkdownEditor](/components/documents-editor): Ввод и предпросмотр Markdown, редакторы блоков и замена устаревших компонентов. — React: `RichTextEditor`, `FixedFormatToolbar`, `FloatingFormatToolbar`, `LinkEditor`, `MentionMenu`, `EmojiAutocomplete` (+39); GPUI (full): `DsRichTextEditor`, `DsFixedFormatToolbar`, `DsFloatingFormatToolbar`, `DsLinkEditor`, `DsMentionMenu`
-- [SubsectionHeader](/components/document-editor/section-labels): Заголовок с действиями и короткая подпись EyebrowLabel. — React: `SubsectionHeader`, `EyebrowLabel`; GPUI (full): `DsSectionHeader`, `DsOverline`
-- [Typography](/components/typography): Как выбрать между текстом интерфейса и блоками документа.
 
 ### Статус и обратная связь
 
@@ -527,4 +530,4 @@
 - **activityFeed** (`@chucky23/design-system/recipes/activity-feed`, closed/supported): `ActivityFeedRecipe` — Лента обсуждения или событий: записи передаются данными (author, time, content), раскладку задаёт пакет. Используй в activity документа и в разделах обзора вместо своей вёрстки списка.
 - **formComposition** (`@chucky23/design-system/react`, closed/recommended): `SegmentedControl`, `FormDisclosure`, `DialogSplit` — Используй SegmentedControl для 2–4 взаимоисключающих вариантов в формах, FormDisclosure для прогрессивного раскрытия второстепенных секций и DialogSplit для двухколоночных диалогов форма + предпросмотр до ручных CSS-сеток и слотовых оверрайдов.
 - **draftProtection** (`@chucky23/design-system/hooks`, closed/recommended): `DraftProtectionProvider`, `useDraftProtection`, `useGuardedTransition`, `useTransitionBlocker`, `useExitProtectionController` — Protect drafts with required revision and guarded transitions. Router/native/persistence remain caller adapters.
-- **documentEditor** (`@chucky23/design-system/react`, escape-hatch/supported): `DocumentView`, `DocPageHeader`, `DocBlockRow`, `DocRun`, `DocParagraph`, `DocHeading`, `DocListItem`, `DocQuote`, `DocCallout`, `DocToggle`, `DocDivider`, `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`, `DocPageLink`, `BlockInsertMenu`, `FormatToolbar`, `DocColorPicker`, `DocLinkPopover`, `DocMentionMenu`, `BlockActionMenu`, `DocLinkPreview`, `BlockDragPreview` — Для показа документа используй DocumentView, DocPageHeader, блоки и оверлеи из /react по правилам for-ai/rules/document.md. Заголовок H1 32/40 принадлежит странице, тело начинается с H2. Сохраняй оформление на токенах --document-*, --doc-* и --palette-*. Ввод, выделение и историю изменений ведёт движок приложения.
+- **documentEditor** (`@chucky23/design-system/react`, escape-hatch/supported): `DocumentView`, `DocPageHeader`, `DocBlockRow`, `DocRun`, `DocParagraph`, `DocHeading`, `DocListItem`, `DocQuote`, `DocCallout`, `DocToggle`, `DocDivider`, `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`, `DocPageLink`, `BlockInsertMenu`, `FormatToolbar`, `DocColorPicker`, `DocLinkPopover`, `DocMentionMenu`, `BlockActionMenu`, `DocLinkPreview`, `BlockDragPreview` — В теле DocumentView используй общие Paragraph, Heading, List и Blockquote из /react. Для форматированных фрагментов, задач и оверлеев используй компоненты редактора по правилам for-ai/rules/document.md. Заголовок H1 32/40 принадлежит странице, тело начинается с H2. Сохраняй оформление на токенах --document-*, --doc-* и --palette-*. Ввод, выделение и историю изменений ведёт движок приложения.

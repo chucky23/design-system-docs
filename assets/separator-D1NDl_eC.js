@@ -1,0 +1,14 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{jn as t}from"./chunk-KLVCLGPP-bgh6Hqdv.js";import{Fn as n,Ji as r,Wa as i,Wi as a,Yi as o,_r as s,ei as c,et as l,fi as u}from"./index-zicqrgCX.js";var d=e();function f(){return(0,d.jsxs)(c,{kind:`component`,route:`/components/separator`,description:`Тонкая линия между соседними блоками одной поверхности: горизонтальная в колонке, вертикальная в ряду.`,usage:(0,d.jsx)(i,{use:[`Граница между соседними блоками одной поверхности: группами действий, пунктами меню, колонками ряда.`],avoid:[{text:`Граница между разделами страницы: ритм задают отступы.`,instead:{href:`/patterns/section-stack`,label:`SectionStack`}},{text:`Отдельный блок с рамкой.`,instead:{href:`/components/card`,label:`Card`}}]}),example:(0,d.jsx)(n,{layout:`stack`,code:`<Body>Критичные инциденты</Body>
+<Separator />
+<Body>Закрытые за сегодня</Body>`,gpuiCode:`use anikin_lab_gpui::design_system::DsSeparator;
+
+let divider = DsSeparator::new();`,children:(0,d.jsx)(o,{})}),imports:(0,d.jsx)(s,{from:`@chucky23/design-system/react`,names:[`Separator`,`Body`]}),api:(0,d.jsx)(l,{items:[{name:`Separator`,props:[{name:`orientation`,type:`"horizontal" | "vertical"`,defaultValue:`"horizontal"`,description:`Горизонтальная линия 1 px на всю ширину или вертикальная 1 px по высоте ряда.`},{name:`label`,type:`string`,description:`Подпись в центре горизонтального разделителя. Обе линии получают одинаковую ширину.`}]}]}),related:(0,d.jsx)(u,{links:[{href:`/components/document-editor/callouts#api-docdivider`,label:`DocDivider`,description:`Смысловой переход между частями документа, который автор хранит как отдельный блок.`},{href:`/recipes/section-header`,label:`SectionHeaderRecipe`,description:`Заголовок раздела с линией.`},{href:`/patterns/section-stack`,label:`SectionStack`,description:`Колонка разделов с ритмом отступов.`}]}),children:[(0,d.jsx)(a,{id:`labeled`,label:`С подписью`,description:`Короткая подпись поясняет выбор между двумя соседними группами.`,children:(0,d.jsx)(n,{code:`<Separator label="или" />`,gpuiCode:`DsSeparator::new().label("или")`,children:(0,d.jsx)(t,{label:`или`})})}),(0,d.jsx)(a,{id:`vertical`,label:`Вертикальная`,description:`Когда в одном ряду стоят группы ссылок или действий. Высоту линии задаёт ряд.`,children:(0,d.jsx)(n,{code:`<div className="flex h-5 items-center gap-3">
+  <span>Задачи</span>
+  <Separator orientation="vertical" />
+  <span>Проекты</span>
+  <Separator orientation="vertical" />
+  <span>Метрики</span>
+</div>`,gpuiCode:`use anikin_lab_gpui::design_system::{DsSeparator, DsSeparatorOrientation};
+
+let divider = DsSeparator::new()
+    .orientation(DsSeparatorOrientation::Vertical);`,children:(0,d.jsx)(r,{})})})]})}export{f as default};

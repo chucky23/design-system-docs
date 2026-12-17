@@ -1,0 +1,36 @@
+import{t as e}from"./jsx-runtime-dBoqvwbd.js";import{Ft as t}from"./chunk-CXMEKEBD-CYCBH3h7.js";import{t as n}from"./chunk-RQRM64YP-cqWxwEvl.js";import{Di as r,Fn as i,Oi as a,Ot as o,Wi as s,_a as c,_i as l,ei as u,fi as d,ji as f,ua as p}from"./index-zicqrgCX.js";var m=e();function h(){return(0,m.jsxs)(u,{kind:`overview`,route:`/screens/anti-patterns`,description:`Экран, собранный вручную из компонентов пакета, теряет общую шапку, состояния, переходы и инспектор. Ниже один спринт двумя способами и список замен.`,related:(0,m.jsx)(d,{links:[{href:`/screens`,label:`Как устроен экран`,description:`Уровни экрана и выбор типа.`},{href:`/screens/overview`,label:`Обзор`,description:`Тип экрана для сводки.`},{href:`/screens/registry`,label:`Реестр`,description:`Тип экрана для коллекции.`},{href:`/deprecated`,label:`Устаревшие экспорты`,description:`Что заменяет прежние композиции.`}]}),children:[(0,m.jsxs)(s,{id:`wrong`,label:`Как нельзя`,description:`Каждый блок взят из пакета, но порядок, отступы и состояния решает страница.`,children:[(0,m.jsx)(i,{fragment:!0,layout:`block`,code:`import { Badge, Card, CardAction, CardContent, CardHeader, CardTitle, Table } from "@chucky23/design-system/react"
+import { KpiGrid } from "@chucky23/design-system/patterns/kpi-grid"
+import { MetricRecipe } from "@chucky23/design-system/recipes/metric"
+
+<KpiGrid columns={4} ariaLabel="Показатели спринта">
+  <MetricRecipe label="Открыта" value={2} />
+  <MetricRecipe label="В работе" value={2} />
+</KpiGrid>
+// Карточка с таблицей рядом с метриками: порядок и отступы решает страница.
+<Card>
+  <CardHeader>
+    <CardTitle>Задачи</CardTitle>
+    <CardAction><Badge variant="secondary">{tasks.length}</Badge></CardAction>
+  </CardHeader>
+  <CardContent><Table>…</Table></CardContent>
+</Card>`,children:(0,m.jsxs)(p,{gap:`md`,children:[(0,m.jsxs)(l,{align:`center`,gap:`sm`,children:[(0,m.jsx)(n,{tone:`err`,size:`lg`,"aria-hidden":`true`}),(0,m.jsx)(t,{children:`Нельзя: экран собран вручную`})]}),(0,m.jsx)(r,{})]})}),(0,m.jsx)(c,{label:`Что теряет ручная сборка`,columns:[{label:`Потеря`,width:`16rem`},{label:`Что даёт тип экрана`}],rows:[[`Порядок и отступы у каждого экрана свои`,`Раскладка одна на все экраны типа.`],[`Метрика не ведёт к задачам`,`Карточка с onActivate становится кнопкой и открывает реестр.`],[`У таблицы нет поиска, фильтров и счётчика`,`Панель коллекции, чипы фильтров и инспектор строки.`],[`Загрузка и ошибка не предусмотрены`,`Состояния передаются данными в state.`]]})]}),(0,m.jsxs)(s,{id:`right`,label:`Как нужно`,description:`Тот же спринт из двух типов: сводка и реестр. Метрики нажимаются, строка открывает инспектор.`,children:[(0,m.jsx)(i,{fragment:!0,layout:`block`,title:`Сводка: OverviewWorkspace`,code:`import { OverviewWorkspace } from "@chucky23/design-system/patterns/workspace"
+import { ActivityFeedRecipe } from "@chucky23/design-system/recipes/activity-feed"
+
+<OverviewWorkspace
+  label="Сводка спринта"
+  metrics={[{ id: "blocked", label: "Заблокирована", value: 1, tone: "err", onActivate: openBlocked }]}
+  sections={[{ id: "events", label: "Последние события", content: <ActivityFeedRecipe label="Последние события" layout="timeline" entries={events} /> }]}
+/>`,children:(0,m.jsxs)(p,{gap:`md`,children:[(0,m.jsxs)(l,{align:`center`,gap:`sm`,children:[(0,m.jsx)(n,{tone:`ok`,size:`lg`,"aria-hidden":`true`}),(0,m.jsx)(t,{children:`Так: сводка из типа экрана`})]}),(0,m.jsx)(a,{compact:!0})]})}),(0,m.jsx)(i,{fragment:!0,layout:`block`,title:`Задачи: RegistryWorkspace`,code:`import { Table } from "@chucky23/design-system/react"
+import { RegistryWorkspace } from "@chucky23/design-system/patterns/workspace"
+
+<RegistryWorkspace
+  label="Задачи"
+  query={query}
+  onQueryChange={setQuery}
+  filters={statusFilter}
+  state={{ kind: "ready", matching: visible.length, total: tasks.length }}
+  empty={empty}
+  inspector={inspector}
+>
+  <Table>…</Table>
+</RegistryWorkspace>`,children:(0,m.jsxs)(p,{gap:`md`,children:[(0,m.jsxs)(l,{align:`center`,gap:`sm`,children:[(0,m.jsx)(n,{tone:`ok`,size:`lg`,"aria-hidden":`true`}),(0,m.jsx)(t,{children:`Так: задачи в реестре`})]}),(0,m.jsx)(f,{compact:!0})]})})]}),(0,m.jsx)(s,{id:`replacements`,label:`Что на что менять`,description:`Сверь экран со списком перед ревью: слева то, что встречается в ручной сборке.`,children:(0,m.jsx)(c,{label:`Замены ручной композиции`,columns:[{label:`Нельзя`},{label:`Нужно`}],rows:[[(0,m.jsxs)(m.Fragment,{children:[`Экран из `,(0,m.jsx)(o,{children:`div`},`div`),` и utility-классов`]}),(0,m.jsxs)(m.Fragment,{children:[`Один тип экрана внутри `,(0,m.jsx)(o,{children:`WorkspacePage`},`page`)]})],[(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`Card`},`card`),` в слоте типа экрана`]}),`Содержимое слота без поверхности`],[(0,m.jsx)(o,{children:`if (loading) return <Spinner />`},`spinner`),(0,m.jsx)(o,{children:`state={{ kind: "loading", label }}`},`state`)],[(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`<Button>`},`button`),` в шапке страницы`]}),(0,m.jsx)(o,{children:`WorkspacePage.actions`},`actions`)],[(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`<button>`},`button`),` вокруг `,(0,m.jsx)(o,{children:`MetricRecipe`},`metric`)]}),(0,m.jsx)(o,{children:`OverviewMetric.onActivate`},`activate`)],[(0,m.jsxs)(m.Fragment,{children:[`Фильтры в `,(0,m.jsx)(o,{children:`meta`},`meta`),` или `,(0,m.jsx)(o,{children:`toolbar`},`toolbar`)]}),(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`filters`},`filters`),` и `,(0,m.jsx)(o,{children:`activeFilters`},`active`),` типа экрана`]})],[(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`DataTablePattern`},`dt`),` внутри реестра`]}),(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`Table`},`table`),` в `,(0,m.jsx)(o,{children:`children`},`children`),`: поиск, счётчик и состояния уже есть у реестра. `,(0,m.jsx)(o,{children:`DataTablePattern`},`dt`),` — для отдельной таблицы в разделе документа или обзора`]})],[`Сохранение отдельной секции`,(0,m.jsxs)(m.Fragment,{children:[`Одно состояние черновика и `,(0,m.jsx)(o,{children:`WorkspacePage.actions`},`actions`)]})],[(0,m.jsxs)(m.Fragment,{children:[`Ручная навигация на `,(0,m.jsx)(o,{children:`SidebarProvider`},`sidebar`)]}),(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(o,{children:`WorkspaceShell`},`shell`),` с `,(0,m.jsx)(o,{children:`groups`},`groups`)]})]]})}),(0,m.jsx)(s,{id:`visual`,label:`Что запрещено в стилях`,description:`Часть запретов ловит ESLint-пресет пакета, остальное проверяй на ревью.`,children:(0,m.jsx)(c,{label:`Запреты в стилях`,columns:[{label:`Нельзя`},{label:`Нужно`}],rows:[[(0,m.jsxs)(m.Fragment,{children:[`Цвета `,(0,m.jsx)(o,{children:`hex`},`hex`),`, `,(0,m.jsx)(o,{children:`rgb`},`rgb`),`, `,(0,m.jsx)(o,{children:`oklch`},`oklch`),` в коде`]}),(0,m.jsxs)(m.Fragment,{children:[`CSS-переменные из `,(0,m.jsx)(o,{children:`tokens.json`},`tokens`)]})],[(0,m.jsx)(o,{children:`box-shadow`},`shadow`),`Рамки и слои поверхностей`],[`Инлайн-стили`,`Пропсы компонентов и токены`],[(0,m.jsxs)(m.Fragment,{children:[`Импорт из `,(0,m.jsx)(o,{children:`@chucky23/design-system/dist`},`dist`)]}),`Публичные подпути пакета`]]})})]})}export{h as default};
