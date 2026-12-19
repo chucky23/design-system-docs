@@ -1,4 +1,4 @@
-# Anikin Lab (@chucky23/design-system v12.16.0)
+# Anikin Lab (@chucky23/design-system v12.17.0)
 
 > Дизайн-система для настольных приложений macOS в направлении «Нейтральный Zed»: ахроматическая OKLCh-палитра, бирюзовый акцент, слои поверхностей и рамки без теней (`box-shadow: none`), плотность 20/24/28 px, радиусы 4/6/8 px, SF Pro для интерфейса и SF Mono для кода, ID, дат и клавиш.
 
@@ -49,7 +49,7 @@
 - [Цвета](/foundations/colors): Палитра в OKLCh: примитивы задают значения, семантика роль, сигналы принадлежат данным. — React: `ColorBlindSafeProvider`, `ColorPicker`, `ColorSwatch`, `ColorPalette`, `EyeDropper`, `GradientEditor`; GPUI (full): `Theme::set_color_blind_safe`, `DsColorPicker`, `DsColorSwatch`, `DsColorPalette`, `DsEyeDropper`
 - [Типографика](/foundations/typography): Две системные гарнитуры и шкала от 11 до 48 px: интерфейс набран 13 px, документ 14 px. — React: `FontProvider`; GPUI (full): `DsFontTokens`, `Theme::font_tokens`
 - [Отступы и плотность](/foundations/spacing): Шкала с шагом 4 px и плотность 20/24/28 px: плотные строки внутри разделов, просторные промежутки между ними. — React: `DensityProvider`; GPUI (full): `DsDensityMode`, `Theme::set_density_mode`
-- [Скругления и рамки](/foundations/radius): Три радиуса по роли поверхности: 4, 6 и 8 px. — React: `RadiusProvider`; GPUI (full): `DsRadiusTokens`, `Theme::radius_tokens`
+- [Скругления и рамки](/foundations/radius): Как скруглены контролы, блоки документа и карточки. — React: `RadiusProvider`; GPUI (full): `DsRadiusTokens`, `Theme::radius_tokens`
 - [Иконки](/foundations/icons): Одна система значков на Hugeicons: сетка 24×24, штрих 1.5, круглые окончания и русская подпись по умолчанию.
 - [Иллюстрации](/foundations/illustrations): Рисунки пауз на языке «Слои и точки»: пустые состояния, ошибки и сцена конца ленты. — React: `EmptyProjectIllustration`, `EmptyListIllustration`, `EmptyBoardIllustration`, `LoadErrorIllustration`, `CrashIllustration`, `FeedEndScene`
 - [Движение](/foundations/motion): Четыре длительности, три пружины и четыре кривые: движение объясняет, что произошло, и не задерживает. — React: `ReducedMotionProvider`, `LazyLoad`, `AsyncView`, `SuspenseBoundary`, `Transition`, `PageTransition` (+15); GPUI (full): `MotionPreference`, `MotionSettings::set_reduced_motion`, `DsLazyLoad`, `DsLazyLoadState`, `DsAsyncView`
@@ -277,7 +277,7 @@
 ### Типографика
 
 - [TypographyProvider](/components/typography): Общие компоненты текста для интерфейса и документа. — React: `TypographyProvider`; GPUI (partial): `DsTextContext`
-- [Blockquote](/components/blockquote): Цитата с боковой линией и форматированные фрагменты DocQuote. — React: `Blockquote`, `DocQuote`; GPUI (full): `DsBlockquote`, `DsDocQuote`
+- [Blockquote](/components/blockquote): Цитата с боковой линией в интерфейсе и выноска DocQuote с кавычками в документе. — React: `Blockquote`, `DocQuote`; GPUI (full): `DsBlockquote`, `DsDocQuote`
 - [CodeBlock](/components/code-block): Подсветка, копирование и блок кода DocCodeBlock в редакторе. — React: `SyntaxThemeProvider`, `CodeBlock`, `DocCodeBlock`; GPUI (full): `DsSyntaxThemeId`, `ds_syntax_themes`, `DsCodeBlock`, `highlight_code_line`, `DsDocCodeBlock`
 - [Heading](/components/document-editor/headings): Уровни H1–H6, заголовки разделов и пустые заголовки DocHeading. — React: `H1`, `H2`, `H3`, `H4`, `H5`, `H6` (+2); GPUI (full): `DsHeading::h1`, `DsHeading::h2`, `DsHeading::h3`, `DsHeading::h4`, `DsHeading::h5`
 - [Highlight](/components/highlight): Выделяет совпадения запроса в тексте. — React: `Highlight`; GPUI (full): `DsHighlight`
@@ -447,7 +447,7 @@
 - [Раскладка, отступы, рамки и className](/agent-rules/layout): Шкала отступов 4 px, оси, радиусы 2/4/6/8 px, высоты 20/24/28 px, цели указателя WCAG 2.5.8 и правила className.
 - [Правила цвета и выделения](/agent-rules/color): OKLCh семантические токены, правило выделения состояний, сигналы, графики и контраст.
 - [Типографика и шрифтовая шкала](/agent-rules/typography): SF Pro для текста, чисел, дат и времени (13 px интерфейс, 14 px документ, tabular-nums), SF Mono только для кода/ID/путей/клавиш.
-- [Документ и блочный редактор](/agent-rules/document): Визуальный контракт страницы документа и блочного редактора: мера, ритм блоков, заголовки H1–H4, выноски без рамки и полосы, служебная колонка и оверлеи.
+- [Документ и блочный редактор](/agent-rules/document): Визуальный контракт страницы документа и блочного редактора: мера, ритм блоков, заголовки H1–H6, выноски без рамки и полосы, служебная колонка и оверлеи.
 - [Дизайн-токены web и GPUI](/agent-rules/tokens): Источник tokens.json, генерация CSS/TS/GPUI JSON, устаревшие токены и правила переопределения.
 - [Движение и reduced motion](/agent-rules/motion): Токены длительности и кривых, поддержка prefers-reduced-motion и границы анимаций.
 - [Иконография](/agent-rules/iconography): Hugeicons Stroke Rounded 1.5, семантические алиасы, шкала 12/14/16/24 px и запрет сторонних наборов.
@@ -530,4 +530,4 @@
 - **activityFeed** (`@chucky23/design-system/recipes/activity-feed`, closed/supported): `ActivityFeedRecipe` — Лента обсуждения или событий: записи передаются данными (author, time, content), раскладку задаёт пакет. Используй в activity документа и в разделах обзора вместо своей вёрстки списка.
 - **formComposition** (`@chucky23/design-system/react`, closed/recommended): `SegmentedControl`, `FormDisclosure`, `DialogSplit` — Используй SegmentedControl для 2–4 взаимоисключающих вариантов в формах, FormDisclosure для прогрессивного раскрытия второстепенных секций и DialogSplit для двухколоночных диалогов форма + предпросмотр до ручных CSS-сеток и слотовых оверрайдов.
 - **draftProtection** (`@chucky23/design-system/hooks`, closed/recommended): `DraftProtectionProvider`, `useDraftProtection`, `useGuardedTransition`, `useTransitionBlocker`, `useExitProtectionController` — Protect drafts with required revision and guarded transitions. Router/native/persistence remain caller adapters.
-- **documentEditor** (`@chucky23/design-system/react`, escape-hatch/supported): `DocumentView`, `DocPageHeader`, `DocBlockRow`, `DocRun`, `DocParagraph`, `DocHeading`, `DocListItem`, `DocQuote`, `DocCallout`, `DocToggle`, `DocDivider`, `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`, `DocPageLink`, `BlockInsertMenu`, `FormatToolbar`, `DocColorPicker`, `DocLinkPopover`, `DocMentionMenu`, `BlockActionMenu`, `DocLinkPreview`, `BlockDragPreview` — В теле DocumentView используй общие Paragraph, Heading, List и Blockquote из /react. Для форматированных фрагментов, задач и оверлеев используй компоненты редактора по правилам for-ai/rules/document.md. Заголовок H1 32/40 принадлежит странице, тело начинается с H2. Сохраняй оформление на токенах --document-*, --doc-* и --palette-*. Ввод, выделение и историю изменений ведёт движок приложения.
+- **documentEditor** (`@chucky23/design-system/react`, escape-hatch/supported): `DocumentView`, `DocPageHeader`, `DocBlockRow`, `DocRun`, `DocParagraph`, `DocHeading`, `DocListItem`, `DocQuote`, `DocCallout`, `DocToggle`, `DocDivider`, `DocCodeBlock`, `DocImage`, `DocTable`, `DocColumns`, `DocMath`, `DocPageLink`, `BlockInsertMenu`, `FormatToolbar`, `DocColorPicker`, `DocLinkPopover`, `DocMentionMenu`, `BlockActionMenu`, `DocLinkPreview`, `BlockDragPreview` — В теле DocumentView используй общие Paragraph, Heading, List и Blockquote из /react. Для форматированных фрагментов, задач и оверлеев используй компоненты редактора по правилам for-ai/rules/document.md. Заголовок H1 32/40 принадлежит странице, тело начинается с H2. У всех уровней H1–H6 вес 600, у H4 размер 16/24. Сохраняй оформление на токенах --document-*, --doc-* и --palette-*. Ввод, выделение и историю изменений ведёт движок приложения.
